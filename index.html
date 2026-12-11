@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1b1f4b">
+<title>火柴人回家闯关</title>
+<style>
+:root{--bg:#1b1f4b;--card:#272c63;--ink:#f6f3ff;--dim:#a9aee0}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Yuanti SC","Hiragino Maru Gothic ProN","PingFang SC",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#app{height:100%;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.p{position:relative;overflow:hidden;flex:1;min-height:0;background:var(--card);border:3px solid var(--c);border-radius:22px;padding:8px 14px 12px;display:flex;flex-direction:column}
+.hd{display:flex;justify-content:space-between;font-size:20px;font-weight:800;color:var(--c)}
+.tk{position:relative;height:74px;margin:0 16px}
+.tk i{position:absolute;bottom:4px;width:10px;height:10px;border-radius:50%;background:#4a4f8f;transform:translateX(-50%)}
+.tk i.d{background:var(--c)}
+.tk b{position:absolute;bottom:10px;color:var(--c);transform:translateX(-50%);transition:left .9s ease;animation:bob 2.2s ease-in-out infinite}
+.tk b.hurry{animation:run .45s ease-in-out infinite}
+.tk b.late{animation:none;transform:translateX(-50%) rotate(8deg);opacity:.9}
+.tk b.done{animation:bob 1.2s ease-in-out infinite}
+.tk b.jump{animation:jmp .7s ease-out 1}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-3px)}}
+@keyframes run{50%{transform:translateX(-50%) translateY(-8px)}}
+@keyframes jmp{40%{transform:translateX(-50%) translateY(-24px)}}
+.bub{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#1b1f4b;font:700 13px system-ui,sans-serif;padding:3px 9px;border-radius:10px;text-decoration:none;margin-bottom:2px}
+.eL .bub{left:0;transform:none}.eR .bub{left:auto;right:0;transform:none}
+.sn{position:absolute;bottom:4px;font-size:16px}
+.st{position:absolute;bottom:30px;font-size:16px;transform:translateX(-50%);animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(calc(-50% + var(--x)),var(--y));opacity:0}}
+s.cf{position:absolute;top:-24px;text-decoration:none;font-size:22px;animation:fall 3s linear 2}
+@keyframes fall{to{transform:translateY(420px) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.ic{font-size:clamp(36px,8vh,64px);line-height:1.1}
+.t{font-size:clamp(24px,5vh,34px);font-weight:800}
+.py{font-size:14px;color:var(--dim)}
+.sb{font-size:16px;margin-top:4px}
+.tm{font-size:17px;margin-top:6px;font-weight:700;min-height:24px}
+.late{color:#ffb4b4}
+.bt{position:relative;overflow:hidden;height:62px;width:100%;border:0;border-radius:16px;background:var(--c);color:#1b1f4b;font:800 21px inherit;font-family:inherit}
+.bt small{display:block;font-size:12px;font-weight:600;opacity:.75}
+.bt::before{content:"";position:absolute;inset:0;width:0;background:rgba(0,0,0,.28)}
+.bt.h::before{width:100%;transition:width 1s linear}
+.bt>*,.bt{z-index:0}
+.gap{height:62px}
+.pl{position:fixed;right:14px;bottom:2px;font-size:11px;color:#6d73b8;text-decoration:none}
+#ts{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#1b1f4b;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}
+.pv{padding:16px;font:15px/1.5 system-ui,"PingFang TC",sans-serif;-webkit-user-select:text;user-select:text;overflow:auto;height:100%}
+.pv h1{font-size:22px;margin-bottom:8px}.pv h2{font-size:18px;margin:18px 0 6px}
+.pv table{border-collapse:collapse;width:100%;font-size:13px}
+.pv th,.pv td{border:1px solid #6d73b8;padding:4px 6px;text-align:center}
+.pv .av td{font-weight:800}
+.pv input{width:64px;font-size:16px}.pv button{font-size:15px;padding:6px 12px;margin-right:6px}
+@media print{html,body{background:#fff;color:#000}.pv{overflow:visible}.pv button,.pv input{display:none}.pv th,.pv td{border-color:#000}}
+</style></head><body>
+<div id="app"></div><div id="ts"></div>
+<script>
+const K=[{id:'h',n:'澔澔',en:'Howard',c:'#ffd166',hw:120},{id:'r',n:'彥霆',en:'Ryan',c:'#7ee0d0',hw:60}];
+const U={
+s:{hold:'按住1秒',goal:(g,r)=>`目标 ${g} · 还有 ${r} 分钟`,late:r=>`⚠ 晚了 ${r} 分钟`,bed:t=>`晚安时间 ${t}`,fast:n=>`你好快！早了${n}分钟 ⚡`,zzz:'Zzz… 慢慢追上来',go:'加油！快到了',trophy:'🏆 今天过关！',wait:'时间还没到，再认真做一会儿',par:'家长'},
+t:{hold:'按住1秒',goal:(g,r)=>`目標 ${g} · 還有 ${r} 分鐘`,late:r=>`⚠ 晚了 ${r} 分鐘`,bed:t=>`晚安時間 ${t}`,fast:n=>`你好快！早了${n}分鐘 ⚡`,zzz:'Zzz… 慢慢追上來',go:'加油！快到了',trophy:'🏆 今天過關！',wait:'時間還沒到，再認真做一會兒',par:'家長'},
+e:{hold:'Hold 1 sec',goal:(g,r)=>`Goal ${g} · ${r} min left`,late:r=>`⚠ ${r} min late`,bed:t=>`Bedtime ${t}`,fast:n=>`So fast! ${n} min early ⚡`,zzz:'Zzz… catching up',go:'Hurry! Almost there',trophy:'🏆 You made it!',wait:'Not yet, keep going a little longer',par:'Parent'}};
+// 图标, {语言:[标题,提示,按钮]}, 最短分钟数
+const S=[
+['🏠',{s:['到家了','按住按钮，开始闯关','我到家了'],t:['到家了','按住按鈕，開始闖關','我到家了'],e:["I'm home!",'Hold the button to start',"I'm home"]},0],
+['🚿',{s:['洗澡 + 看小动物','小动物有吃的、有水吗？6点吃饭','吃完饭了'],t:['洗澡 + 看小動物','小動物有吃的、有水嗎？6點吃飯','吃完飯了'],e:['Shower + check the pets','Do the pets have food and water? Dinner at 6','Finished dinner']},0],
+['🎹',{s:['练琴','练20到30分钟','练完了'],t:['練琴','練20到30分鐘','練完了'],e:['Piano time','Practice 20 to 30 minutes','Piano done']},1],
+['✏️',{s:['写作业','一项一项写完','作业写完了'],t:['寫作業','一項一項寫完','作業寫完了'],e:['Homework time','One thing at a time','Homework done']},1],
+['🎒',{s:['整理','桌面收好、书包装好、看明天要上什么课','整理好了'],t:['整理','桌面收好、書包裝好、看明天要上什麼課','整理好了'],e:['Tidy up',"Clean your desk, pack your bag, check tomorrow's classes",'All tidy']},1],
+['🪥',{s:['刷牙','认真刷2分钟','刷好了'],t:['刷牙','認真刷2分鐘','刷好了'],e:['Brush teeth','Brush for 2 minutes','Teeth done']},1],
+['📖',{s:['阅读 bonus','有时间就读书','读完了'],t:['閱讀 bonus','有時間就讀書','讀完了'],e:['Reading bonus','Read if you have time','Done reading']},1],
+['🧴',{s:['擦乳液 + 眼药水','做完就上床睡觉','晚安 😴'],t:['擦乳液 + 眼藥水','做完就上床睡覺','晚安 😴'],e:['Lotion + eye drops','Then go to bed','Good night 😴']},0],
+['🌙',{s:['晚安','今天过关了！',''],t:['晚安','今天過關了！',''],e:['Good night!','You made it today!','']},0]];
+const N=['到家','吃完飯','練琴','作業','整理','刷牙','閱讀','晚安'];
+const $=q=>document.querySelector(q);
+let DB;try{DB=JSON.parse(localStorage.getItem('rt2'))}catch(e){}
+DB=DB||{days:{},hw:{}};
+const save=()=>{try{localStorage.setItem('rt2',JSON.stringify(DB))}catch(e){}};
+const p2=n=>String(n).padStart(2,'0');
+const dk=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const hwOf=k=>DB.hw[k.id]||k.hw;
+const log=(id,d)=>((DB.days[d]=DB.days[d]||{})[id]=DB.days[d][id]||[]);
+const hm=m=>p2(m/60|0)+':'+p2(m%60);
+const mm=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()};
+// 每一关的目标完成时间（分钟）
+function tg(k){const h=hwOf(k),a=[0,1140,1170];a[3]=1170+h+(h>=90?10:0);a[4]=a[3]+15;a[5]=a[4]+10;a[6]=1345;a[7]=1350;return a}
+const fig='<svg width="30" height="42" viewBox="0 0 30 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="15" cy="7" r="5"/><path d="M15 12v15M15 17l-9 6M15 17l9 6M15 27l-7 13M15 27l7 13"/></svg>';
+const prev={};let holding=0,tmr;
+function kid(k){
+  const L=log(k.id,dk()),s=L.length,x=S[s],g=lg(),u=U[g],T=tg(k),nm=mm(Date.now());
+  let tm='';
+  if(s==8)tm=u.bed(hm(mm(L[7])));
+  else if(s>0){const r=T[s]-nm;tm=r>=0?u.goal(hm(T[s]),r):`<span class="late">${u.late(-r)}</span>`}
+  let mood='idle',bub='';
+  if(s==8){mood='done';bub=u.trophy}
+  else if(s>0){const r=T[s]-nm;
+    if(r<0){mood='late';bub=u.zzz}
+    else if(r<=5){mood='hurry';bub=u.go}
+    else if(s>1&&T[s-1]-mm(L[s-1])>=10)bub=u.fast(T[s-1]-mm(L[s-1]))}
+  const cf=s==8?['🎉','✨','⭐','🎊','✨','🎉'].map((e,i)=>`<s class="cf" style="left:${i*16+4}%;animation-delay:${i*.35}s">${e}</s>`).join(''):'';
+  let nodes='';for(let i=0;i<=8;i++)nodes+=`<i class="${i<=s?'d':''}" style="left:${i/8*100}%"></i>`;
+  return `<section class="p" style="--c:${k.c}" data-k="${k.id}" data-s="${s}">${cf}
+<div class="hd"><span>${g=='e'?k.en:k.n}</span><span>${s}/8</span></div>
+<div class="tk">${nodes}<b class="${mood} ${s<=1?'eL':s>=7?'eR':''}" style="left:${s/8*100}%">${fig}${bub?`<u class="bub">${bub}</u>`:''}</b>${mood=='late'?`<span class="sn" style="left:calc(${s/8*100}% + 24px)">🐌</span>`:''}</div>
+<div class="mid"><div class="ic">${x[0]}</div><div class="t">${x[1][g][0]}</div><div class="sb">${x[1][g][1]}</div><div class="tm">${tm}</div></div>
+${s<8?`<button class="bt" data-k="${k.id}">${x[1][g][2]}<small>${u.hold}</small></button>`:'<div class="gap"></div>'}</section>`}
+function render(){
+  if(holding)return;
+  $('#app').innerHTML=K.map(kid).join('')+'<a class="pl" href="#parent">'+U[lg()].par+'</a>';
+  K.forEach(k=>{const s=log(k.id,dk()).length,b=$(`.p[data-k="${k.id}"] b`);
+    if(prev[k.id]!=null&&prev[k.id]!=s){b.style.left=prev[k.id]/8*100+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.left=s/8*100+'%'));if(s>prev[k.id]){b.classList.add('jump');setTimeout(()=>burst(b,s),850)}}
+    prev[k.id]=s})}
+function burst(b,s){const t=b.parentNode;if(!t||!t.isConnected)return;for(let i=0;i<6;i++){const e=document.createElement('span');e.className='st';e.textContent='⭐';e.style.left=s/8*100+'%';e.style.setProperty('--x',(Math.random()*80-40)+'px');e.style.setProperty('--y',(-20-Math.random()*40)+'px');t.appendChild(e);setTimeout(()=>e.remove(),1000)}}
+function toast(m){const t=$('#ts');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2500)}
+function go(id){
+  const k=K.find(x=>x.id==id),L=log(id,dk()),s=L.length;if(s>7)return;
+  const min=S[s][2];
+  if(min&&s&&Date.now()-L[s-1]<min*6e4){toast((lg()=='e'?k.en:k.n)+': '+U[lg()].wait);render();return}
+  L.push(Date.now());save();render()}
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.bt');if(!b)return;
+  holding=1;b.classList.add('h');tmr=setTimeout(()=>{holding=0;go(b.dataset.k)},1000)});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{
+  if(!holding)return;holding=0;clearTimeout(tmr);
+  document.querySelectorAll('.bt.h').forEach(b=>b.classList.remove('h'))}));
+document.oncontextmenu=e=>e.preventDefault();
+// 家长页
+const lg=()=>DB.lang||'s';
+let unlocked=false;
+function setLang(x){DB.lang=x;save();parent()}
+function undo(id){const L=log(id,dk());if(L.length){L.pop();save()}parent()}
+function gate(){$('#app').innerHTML=`<div class="pv"><h1>家長頁</h1><p>${DB.pin?'請輸入密碼':'請先設定 4 位數密碼'}</p><p><input id="pin" type="password" inputmode="numeric" maxlength="4" style="width:110px;font-size:22px;letter-spacing:6px"> <button onclick="chk()">確定</button> <button onclick="location.hash=''">回孩子畫面</button></p><p id="pe" style="color:#ffb4b4"></p></div>`}
+function chk(){const v=$('#pin').value;if(!/^\d{4}$/.test(v)){$('#pe').textContent='請輸入 4 位數字';return}if(!DB.pin){DB.pin=v;save();unlocked=true;parent();return}if(v===DB.pin){unlocked=true;parent()}else $('#pe').textContent='密碼不對'}
+function parent(){if(!unlocked){gate();return}
+  let h='<div class="pv"><h1>家長頁</h1><p><button onclick="location.hash=\'\'">回孩子畫面</button><button onclick="print()">列印本週</button></p><p>孩子畫面語言：'+[['s','简体'],['t','繁體'],['e','English']].map(a=>`<button onclick="setLang('${a[0]}')">${lg()==a[0]?'✔ ':''}${a[1]}</button>`).join('')+'</p><p>'+K.map(k=>`<button onclick="undo('${k.id}')">${k.n} 退回上一關（目前 ${log(k.id,dk()).length}/8）</button>`).join('')+'</p>';
+  K.forEach(k=>{
+    const T=tg(k),ds=Object.keys(DB.days).filter(d=>(DB.days[d][k.id]||[]).length).sort().reverse().slice(0,7);
+    h+=`<h2>${k.n}　功課時間 <input type="number" min="10" max="240" step="10" value="${hwOf(k)}" onchange="DB.hw['${k.id}']=+this.value;save();parent()"> 分鐘</h2><table><tr><th>日期</th>`+N.map(n=>`<th>${n}</th>`).join('')+'</tr>';
+    const sum=Array(8).fill(0),cnt=Array(8).fill(0);
+    ds.forEach(d=>{const L=DB.days[d][k.id];
+      h+=`<tr><td>${d.slice(5)}</td>`+N.map((_,i)=>{
+        if(L[i]==null)return'<td>-</td>';
+        const m=mm(L[i]);sum[i]+=m;cnt[i]++;
+        return`<td>${hm(m)}${i?(m>T[i]?' ✗':' ✓'):''}</td>`}).join('')+'</tr>'});
+    h+='<tr class="av"><td>平均</td>'+sum.map((s,i)=>`<td>${cnt[i]?hm(Math.round(s/cnt[i])):'-'}</td>`).join('')+'</tr></table>'});
+  h+='<p style="margin-top:16px"><small>✓ 準時　✗ 晚於目標時間。每個孩子的目標時間依功課時間自動推算。</small></p><p><button onclick="if(confirm(\'清除今天的記錄？\')){delete DB.days[dk()];save();parent()}">清除今天記錄（測試用）</button></p></div>';
+  $('#app').innerHTML=h}
+const route=()=>{if(location.hash=='#parent')parent();else{unlocked=false;render()}};
+window.onhashchange=route;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)route()});
+setInterval(()=>{if(location.hash!='#parent')render()},20000);
+route();
+</script></body></html>
