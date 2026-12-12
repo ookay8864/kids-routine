@@ -9,9 +9,13 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Yuanti SC","Hiragino Maru Gothic ProN","PingFang SC",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 #app{height:100%;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.kids{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.fam{flex:none;text-align:center;font-size:14px;font-weight:700;padding:4px 10px;border-radius:12px;background:#323876;letter-spacing:1px}
+.fam.ok{background:#ffd166;color:#1b1f4b}
 .p{position:relative;overflow:hidden;flex:1;min-height:0;background:var(--card);border:3px solid var(--c);border-radius:22px;padding:8px 14px 12px;display:flex;flex-direction:column}
 .hd{display:flex;justify-content:space-between;font-size:20px;font-weight:800;color:var(--c)}
-.tk{position:relative;height:74px;margin:0 16px}
+.stc{font-size:.8em;color:#fff;font-weight:700}
+.tk{position:relative;height:100px;margin:0 16px}
 .tk i{position:absolute;bottom:4px;width:10px;height:10px;border-radius:50%;background:#4a4f8f;transform:translateX(-50%)}
 .tk i.d{background:var(--c)}
 .tk b{position:absolute;bottom:10px;color:var(--c);transform:translateX(-50%);transition:left .9s ease;animation:bob 2.2s ease-in-out infinite}
@@ -30,124 +34,278 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Yuanti 
 s.cf{position:absolute;top:-24px;text-decoration:none;font-size:22px;animation:fall 3s linear 2}
 @keyframes fall{to{transform:translateY(420px) rotate(180deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.f{display:none}
+.tk b.idle .f-idle,.tk b.hurry .f-hurry,.tk b.late .f-late,.tk b.early .f-early,.tk b.done .f-happy{display:inline}
+.tk b.jump .f,.p.hold .tk b .f{display:none!important}
+.tk b.jump .f-happy,.p.hold .tk b .f-happy{display:inline!important}
 .mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;text-align:center}
-.ic{font-size:clamp(36px,8vh,64px);line-height:1.1}
-.t{font-size:clamp(24px,5vh,34px);font-weight:800}
-.py{font-size:14px;color:var(--dim)}
+.ic{font-size:clamp(34px,7vh,60px);line-height:1.1;display:flex;justify-content:center;align-items:center;gap:14px}
+.mon{display:inline-block;font-size:.85em;transform:scale(var(--ms,1));transition:transform 3s ease}
+.mon.hot{animation:shake .4s ease-in-out infinite}
+@keyframes shake{25%{transform:scale(var(--ms,1)) rotate(-8deg)}75%{transform:scale(var(--ms,1)) rotate(8deg)}}
+.t{font-size:clamp(22px,4.6vh,34px);font-weight:800}
 .sb{font-size:16px;margin-top:4px}
 .tm{font-size:17px;margin-top:6px;font-weight:700;min-height:24px}
+.nx{font-size:14px;color:var(--dim);margin-top:2px}
 .late{color:#ffb4b4}
 .bt{position:relative;overflow:hidden;height:62px;width:100%;border:0;border-radius:16px;background:var(--c);color:#1b1f4b;font:800 21px inherit;font-family:inherit}
 .bt small{display:block;font-size:12px;font-weight:600;opacity:.75}
-.bt::before{content:"";position:absolute;inset:0;width:0;background:rgba(0,0,0,.28)}
-.bt.h::before{width:100%;transition:width 1s linear}
-.bt>*,.bt{z-index:0}
+.bt::before{content:"";position:absolute;top:0;left:0;bottom:0;width:0;background:rgba(0,0,0,.28)}
+.bt.h::before{width:100%;transition:width var(--hd,1s) linear}
 .gap{height:62px}
+.pop{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#fff;color:#1b1f4b;font:800 24px/1.3 system-ui,"PingFang SC",sans-serif;padding:14px 22px;border-radius:20px;text-align:center;z-index:5;pointer-events:none;animation:popin 2.2s forwards;white-space:nowrap}
+@keyframes popin{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-50%) scale(1.1);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0}}
 .pl{position:fixed;right:14px;bottom:2px;font-size:11px;color:#6d73b8;text-decoration:none}
-#ts{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#1b1f4b;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}
-.pv{padding:16px;font:15px/1.5 system-ui,"PingFang TC",sans-serif;-webkit-user-select:text;user-select:text;overflow:auto;height:100%}
+.snd{position:fixed;left:14px;bottom:2px;font-size:12px;color:#a9aee0;text-decoration:none}
+#ts{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#1b1f4b;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+@media (max-height:760px){.tk{height:84px}.ic{font-size:clamp(30px,6vh,48px)}.sb{font-size:14px}}
+@media (min-width:700px){.fam{font-size:22px;padding:8px 14px}.hd{font-size:30px}.tk{height:136px}.tk b svg{width:52px;height:81px}.ic{font-size:clamp(48px,9vh,92px)}.t{font-size:clamp(30px,5.5vh,52px)}.sb{font-size:24px}.tm{font-size:24px}.nx{font-size:20px}.bt{height:88px;font-size:30px}.bt small{font-size:15px}.gap{height:88px}.bub{font-size:18px}.pop{font-size:34px}}
+@media (min-width:700px) and (orientation:landscape){.kids{flex-direction:row}}
+@media (min-width:700px) and (orientation:portrait){.tk{height:116px}.ic{font-size:clamp(40px,6.5vh,64px);padding:10px 0}.t{font-size:clamp(26px,3.6vh,38px)}.sb{font-size:20px;margin-top:2px}.tm{font-size:20px;margin-top:2px}.nx{display:none}.bt{height:72px;font-size:26px}.gap{height:72px}}
+@media (max-width:699px){.tk{height:84px;margin-top:24px}.ic{font-size:38px;padding:10px 0}.t{font-size:24px}.sb{display:none}.tm{font-size:15px;margin-top:2px}.nx{font-size:12px}.bt{height:54px;font-size:18px}.gap{height:54px}.hd{font-size:18px}.fam{font-size:13px}}
+.pv p{margin:6px 0}
+.pv{padding:16px;font:15px/1.5 system-ui,"PingFang TC",sans-serif;-webkit-user-select:text;user-select:text;overflow:auto;height:100%;background:var(--bg)}
 .pv h1{font-size:22px;margin-bottom:8px}.pv h2{font-size:18px;margin:18px 0 6px}
 .pv table{border-collapse:collapse;width:100%;font-size:13px}
-.pv th,.pv td{border:1px solid #6d73b8;padding:4px 6px;text-align:center}
+.pv th,.pv td{border:1px solid #6d73b8;padding:4px 6px;text-align:center;white-space:nowrap}
 .pv .av td{font-weight:800}
-.pv input{width:64px;font-size:16px}.pv button{font-size:15px;padding:6px 12px;margin-right:6px}
-@media print{html,body{background:#fff;color:#000}.pv{overflow:visible}.pv button,.pv input{display:none}.pv th,.pv td{border-color:#000}}
+.pv input,.pv select{font-size:16px;padding:2px 4px;max-width:150px}.pv input[type=number]{width:64px}
+.pv button{font-size:15px;padding:6px 12px;margin:2px 6px 2px 0}.pv button.on{background:#ffd166;color:#1b1f4b;font-weight:800}
+.pv button[disabled]{opacity:.35}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;border:1px solid #6d73b8;margin:4px 0;border-radius:8px}
+.row.dg{opacity:.4}.row.ov{background:#3a4090}
+.rw{border:1px solid #6d73b8;border-radius:8px;padding:10px;margin:12px 0}
+.dh{touch-action:none;font-size:24px;padding:2px 10px;cursor:grab}
+.add{border:1px dashed #6d73b8;border-radius:8px;padding:8px;margin-top:10px}
+.sc{overflow-x:auto}
+@media print{html,body,.pv{background:#fff;color:#000}.pv{overflow:visible}.pv button,.pv input,.pv select,.row,.add,.nop,.rw{display:none}.pv th,.pv td{border-color:#000}}
 </style></head><body>
 <div id="app"></div><div id="ts"></div>
 <script>
-const K=[{id:'h',n:'澔澔',en:'Howard',c:'#ffd166',hw:120},{id:'r',n:'彥霆',en:'Ryan',c:'#7ee0d0',hw:60}];
+const K=[{id:'h',n:'澔澔',en:'Howard',c:'#ffd166',hw:130},{id:'r',n:'彥霆',en:'Ryan',gl:1,c:'#7ee0d0',hw:60}];
+const LI={s:0,t:1,e:2};
 const U={
-s:{hold:'按住1秒',goal:(g,r)=>`目标 ${g} · 还有 ${r} 分钟`,late:r=>`⚠ 晚了 ${r} 分钟`,bed:t=>`晚安时间 ${t}`,fast:n=>`你好快！早了${n}分钟 ⚡`,zzz:'Zzz… 慢慢追上来',go:'加油！快到了',trophy:'🏆 今天过关！',wait:'时间还没到，再认真做一会儿',par:'家长'},
-t:{hold:'按住1秒',goal:(g,r)=>`目標 ${g} · 還有 ${r} 分鐘`,late:r=>`⚠ 晚了 ${r} 分鐘`,bed:t=>`晚安時間 ${t}`,fast:n=>`你好快！早了${n}分鐘 ⚡`,zzz:'Zzz… 慢慢追上來',go:'加油！快到了',trophy:'🏆 今天過關！',wait:'時間還沒到，再認真做一會兒',par:'家長'},
-e:{hold:'Hold 1 sec',goal:(g,r)=>`Goal ${g} · ${r} min left`,late:r=>`⚠ ${r} min late`,bed:t=>`Bedtime ${t}`,fast:n=>`So fast! ${n} min early ⚡`,zzz:'Zzz… catching up',go:'Hurry! Almost there',trophy:'🏆 You made it!',wait:'Not yet, keep going a little longer',par:'Parent'}};
-// 图标, {语言:[标题,提示,按钮]}, 最短分钟数
-const S=[
-['🏠',{s:['到家了','按住按钮，开始闯关','我到家了'],t:['到家了','按住按鈕，開始闖關','我到家了'],e:["I'm home!",'Hold the button to start',"I'm home"]},0],
-['🚿',{s:['洗澡 + 看小动物','小动物有吃的、有水吗？6点吃饭','吃完饭了'],t:['洗澡 + 看小動物','小動物有吃的、有水嗎？6點吃飯','吃完飯了'],e:['Shower + check the pets','Do the pets have food and water? Dinner at 6','Finished dinner']},0],
-['🎹',{s:['练琴','练20到30分钟','练完了'],t:['練琴','練20到30分鐘','練完了'],e:['Piano time','Practice 20 to 30 minutes','Piano done']},1],
-['✏️',{s:['写作业','一项一项写完','作业写完了'],t:['寫作業','一項一項寫完','作業寫完了'],e:['Homework time','One thing at a time','Homework done']},1],
-['🎒',{s:['整理','桌面收好、书包装好、看明天要上什么课','整理好了'],t:['整理','桌面收好、書包裝好、看明天要上什麼課','整理好了'],e:['Tidy up',"Clean your desk, pack your bag, check tomorrow's classes",'All tidy']},1],
-['🪥',{s:['刷牙','认真刷2分钟','刷好了'],t:['刷牙','認真刷2分鐘','刷好了'],e:['Brush teeth','Brush for 2 minutes','Teeth done']},1],
-['📖',{s:['阅读 bonus','有时间就读书','读完了'],t:['閱讀 bonus','有時間就讀書','讀完了'],e:['Reading bonus','Read if you have time','Done reading']},1],
-['🧴',{s:['擦乳液 + 眼药水','做完就上床睡觉','晚安 😴'],t:['擦乳液 + 眼藥水','做完就上床睡覺','晚安 😴'],e:['Lotion + eye drops','Then go to bed','Good night 😴']},0],
-['🌙',{s:['晚安','今天过关了！',''],t:['晚安','今天過關了！',''],e:['Good night!','You made it today!','']},0]];
-const N=['到家','吃完飯','練琴','作業','整理','刷牙','閱讀','晚安'];
+s:{tap:'按一下',holdN:n=>`按住${n}秒`,goal:(g,r)=>`目标 ${g} · 还有 ${r} 分钟`,late:r=>`⚠ 晚了 ${r} 分钟`,bed:t=>`晚安时间 ${t}`,fast:n=>`你好快！早了${n}分钟 ⚡`,zzz:'Zzz… 慢慢追上来',go:'加油！快到了',trophy:'🏆 今天过关！',wait:'刚按过，等一下再按',par:'家长',next:'下一关：',win:'💥 打倒怪兽！',miss:'怪兽跑掉了，下一关加油',fam:'家庭目标',famDone:'家庭奖励达成',unl:n=>`🎉 新造型：${n}`,cos:['帽子','披风','皇冠'],snd:'🔇 点一下开启声音'},
+t:{tap:'按一下',holdN:n=>`按住${n}秒`,goal:(g,r)=>`目標 ${g} · 還有 ${r} 分鐘`,late:r=>`⚠ 晚了 ${r} 分鐘`,bed:t=>`晚安時間 ${t}`,fast:n=>`你好快！早了${n}分鐘 ⚡`,zzz:'Zzz… 慢慢追上來',go:'加油！快到了',trophy:'🏆 今天過關！',wait:'剛按過，等一下再按',par:'家長',next:'下一關：',win:'💥 打倒怪獸！',miss:'怪獸跑掉了，下一關加油',fam:'家庭目標',famDone:'家庭獎勵達成',unl:n=>`🎉 新造型：${n}`,cos:['帽子','披風','皇冠'],snd:'🔇 點一下開啟聲音'},
+e:{tap:'Tap',holdN:n=>`Hold ${n} sec`,goal:(g,r)=>`Goal ${g} · ${r} min left`,late:r=>`⚠ ${r} min late`,bed:t=>`Bedtime ${t}`,fast:n=>`So fast! ${n} min early ⚡`,zzz:'Zzz… catching up',go:'Hurry! Almost there',trophy:'🏆 You made it!',wait:'Just pressed, wait a moment',par:'Parent',next:'Next: ',win:'💥 Monster defeated!',miss:'The monster ran away. Next one!',fam:'Family goal',famDone:'Family reward unlocked',unl:n=>`🎉 New look: ${n}`,cos:['Cap','Cape','Crown'],snd:'🔇 Tap to turn on sound'}};
+const V={
+s:{half:(n,s)=>`${n}，${s}过一半了，加油！`,m10:(n,s)=>`${n}，还有十分钟，${s}加油！`,m5:n=>`${n}，只剩五分钟，冲刺！`,m0:n=>`${n}，时间到了，快完成它！`,late:n=>`${n}，慢慢追上来，你可以的！`,win:n=>`${n}，打倒怪兽，太棒了！`,start:n=>`${n}，闯关开始！`,bed10:n=>`${n}，十分钟后要睡觉了`,bed0:n=>`${n}，睡觉时间到了，晚安`},
+t:{half:(n,s)=>`${n}，${s}過一半了，加油！`,m10:(n,s)=>`${n}，還有十分鐘，${s}加油！`,m5:n=>`${n}，只剩五分鐘，衝刺！`,m0:n=>`${n}，時間到了，快完成它！`,late:n=>`${n}，慢慢追上來，你可以的！`,win:n=>`${n}，打倒怪獸，太棒了！`,start:n=>`${n}，闖關開始！`,bed10:n=>`${n}，十分鐘後要睡覺了`,bed0:n=>`${n}，睡覺時間到了，晚安`},
+e:{half:(n,s)=>`${n}, halfway through ${s}. Keep going!`,m10:n=>`${n}, ten minutes left!`,m5:n=>`${n}, five minutes left. Sprint!`,m0:n=>`${n}, time's up. Finish it now!`,late:n=>`${n}, you can catch up!`,win:n=>`${n}, monster defeated. Great job!`,start:n=>`${n}, let's go!`,bed10:n=>`${n}, ten minutes until bedtime`,bed0:n=>`${n}, bedtime. Good night!`}};
+const HOME={id:'home',ic:'🏠',nm:['到家了','到家了',"I'm home!"],sb:['按住按钮，开始闯关','按住按鈕，開始闖關','Start the challenge'],bt:['我到家了','我到家了',"I'm home"]};
+const END={id:'bed',ic:'🧴',nm:['擦乳液 + 眼药水','擦乳液 + 眼藥水','Lotion + eye drops'],sb:['做完就上床睡觉','做完就上床睡覺','Then go to bed'],bt:['晚安 😴','晚安 😴','Good night 😴']};
+const FIN={ic:'🌙',nm:['晚安','晚安','Good night!'],sb:['今天过关了！','今天過關了！','You made it today!']};
+const MON=['👾','👹','🦖','🐙','👻','🧟','🐲'];
+const BI=[
+{id:'din',ic:'🚿',nm:['洗澡 + 看小动物','洗澡 + 看小動物','Shower + check the pets'],sb:['小动物有吃的、有水吗？6点吃饭','小動物有吃的、有水嗎？6點吃飯','Do the pets have food and water? Dinner at 6'],bt:['吃完饭了','吃完飯了','Finished dinner'],at:1140},
+{id:'pia',ic:'🎹',nm:['练琴','練琴','Piano time'],sb:['练20到30分钟','練20到30分鐘','Practice 20 to 30 minutes'],bt:['练完了','練完了','Piano done'],m:30},
+{id:'hw',ic:'✏️',nm:['写作业','寫作業','Homework time'],sb:['一项一项写完','一項一項寫完','One thing at a time'],bt:['作业写完了','作業寫完了','Homework done'],m:130},
+{id:'tid',ic:'🎒',nm:['整理','整理','Tidy up'],sb:['桌面收好、书包装好、看明天要上什么课','桌面收好、書包裝好、看明天要上什麼課',"Clean your desk, pack your bag, check tomorrow's classes"],bt:['整理好了','整理好了','All tidy'],m:15},
+{id:'bru',ic:'🪥',nm:['刷牙','刷牙','Brush teeth'],sb:['认真刷2分钟','認真刷2分鐘','Brush for 2 minutes'],bt:['刷好了','刷好了','Teeth done'],m:10},
+{id:'rea',ic:'📖',nm:['阅读 bonus','閱讀 bonus','Reading bonus'],sb:['有时间就读书','有時間就讀書','Read if you have time'],bt:['读完了','讀完了','Done reading'],at:1345}];
 const $=q=>document.querySelector(q);
-let DB;try{DB=JSON.parse(localStorage.getItem('rt2'))}catch(e){}
-DB=DB||{days:{},hw:{}};
-const save=()=>{try{localStorage.setItem('rt2',JSON.stringify(DB))}catch(e){}};
 const p2=n=>String(n).padStart(2,'0');
-const dk=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
-const hwOf=k=>DB.hw[k.id]||k.hw;
-const log=(id,d)=>((DB.days[d]=DB.days[d]||{})[id]=DB.days[d][id]||[]);
-const hm=m=>p2(m/60|0)+':'+p2(m%60);
-const mm=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()};
-// 每一关的目标完成时间（分钟）
-function tg(k){const h=hwOf(k),a=[0,1140,1170];a[3]=1170+h+(h>=90?10:0);a[4]=a[3]+15;a[5]=a[4]+10;a[6]=1345;a[7]=1350;return a}
-const fig='<svg width="30" height="42" viewBox="0 0 30 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="15" cy="7" r="5"/><path d="M15 12v15M15 17l-9 6M15 17l9 6M15 27l-7 13M15 27l7 13"/></svg>';
-const prev={};let holding=0,tmr;
+// 凌晨4点前仍算前一天；0~4点的时间记成 24~28 点
+const td=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const hm=m=>{m=Math.round(m);return p2((m/60|0)%24)+':'+p2(m%60)};
+const mm=t=>{const d=new Date(t),h=d.getHours();return h*60+d.getMinutes()+(h<4?1440:0)};
+const nowM=()=>mm(Date.now())+new Date().getSeconds()/60;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DB;try{DB=JSON.parse(localStorage.getItem('rt3'))}catch(e){}
+if(!DB){let o={};try{o=JSON.parse(localStorage.getItem('rt2'))||{}}catch(e){}DB={days:{},cfg:{},pin:o.pin,lang:o.lang}}
+DB.shop=DB.shop||[{n:'多玩15分鐘',c:10},{n:'選今天的晚餐',c:8},{n:'週末選去哪裡玩',c:30}];
+DB.spent=DB.spent||{};DB.adj=DB.adj||{};DB.famUsed=DB.famUsed||[];DB.said=DB.said||{};
+DB.fam=DB.fam||{name:'週末出去玩',goal:5};
+const save=()=>{try{localStorage.setItem('rt3',JSON.stringify(DB))}catch(e){}};
+const lg=()=>DB.lang||'s';
+const kk=id=>K.find(x=>x.id==id);
+const hms=()=>DB.hold==null?500:DB.hold;
+const hTxt=u=>hms()==0?u.tap:u.holdN(hms()/1000);
+function cfg(id){let c=DB.cfg[id];
+  if(!c){c=DB.cfg[id]={bed:1350,steps:JSON.parse(JSON.stringify(BI))};c.steps.find(s=>s.id=='hw').m=kk(id).hw}
+  c.steps=c.steps.filter(s=>!s.day||s.day>=td());return c}
+function rec(k){const D=DB.days[td()]=DB.days[td()]||{};const r=D[k.id]=D[k.id]||{t:{},g:{},k:{},ov:{}};if(!r.s)r.s={};return r}
+const eff=k=>[HOME,...cfg(k.id).steps.filter(s=>!s.day||s.day==td()),END];
+const isAt=s=>s.id=='bed'||s.at!=null;
+function val(k,s){const r=rec(k);if(r.ov[s.id]!=null)return r.ov[s.id];return s.id=='bed'?cfg(k.id).bed:isAt(s)?s.at:s.m}
+function tgt(k){const r=rec(k),T={};let p=1140;
+  eff(k).forEach(s=>{if(s.id=='home'||r.k[s.id])return;const x=val(k,s);p=isAt(s)?x:p+x;T[s.id]=p});return T}
+// ===== 星星 / 造型 / 家庭目标 =====
+const onT=R=>R&&R.t&&R.t.bed&&R.g&&R.g.bed!=null&&mm(R.t.bed)<=R.g.bed;
+function stars(k){let n=0;for(const d in DB.days){const R=DB.days[d][k.id];if(R&&R.s)for(const i in R.s)n+=R.s[i]}
+  n+=DB.adj[k.id]||0;(DB.spent[k.id]||[]).forEach(x=>n-=x.c);return n}
+function goodDays(k){let n=0;for(const d in DB.days)if(onT(DB.days[d][k.id]))n++;return n}
+const LV=[3,7,12];
+const lvl=n=>LV.filter(x=>n>=x).length;
+function famProg(){return Object.keys(DB.days).filter(d=>!DB.famUsed.includes(d)&&K.every(k=>onT(DB.days[d][k.id]))).sort()}
+// ===== 火柴人 =====
+const fig=(k,lv)=>`<svg width="40" height="62" viewBox="0 -6 40 62" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${lv>=2?'<path d="M20 21L8 46L20 41L32 46Z" fill="currentColor" fill-opacity=".35" stroke-width="1.5"/>':''}<circle cx="20" cy="11" r="9"/><path d="M20 20v18M20 26l-10 8M20 26l10 8M20 38l-8 16M20 38l8 16"/>${lv>=3?'<path d="M12 3L13 -4L17 0L20 -5L23 0L27 -4L28 3Z" fill="currentColor" stroke-width="1.5"/>':lv>=1?'<path d="M11.5 6Q20 -5 28.5 6Z" fill="currentColor" stroke-width="1.5"/><path d="M24 6h9" stroke-width="2.5"/>':''}<g stroke-width="1.6" fill="currentColor"><g class="f f-idle"><circle cx="16.5" cy="10" r="1.2"/><circle cx="23.5" cy="10" r="1.2"/><path d="M16.5 14Q20 17 23.5 14" fill="none"/></g><g class="f f-happy"><path d="M14.5 10.5q2-3 4 0M21.5 10.5q2-3 4 0" fill="none"/><path d="M15.5 13.5Q20 19.5 24.5 13.5Z"/></g><g class="f f-hurry"><circle cx="16.5" cy="10" r="1.8"/><circle cx="23.5" cy="10" r="1.8"/><circle cx="20" cy="15" r="1.4" fill="none"/><path d="M31 4q2 3 0 5q-2-2 0-5Z" stroke="none"/></g><g class="f f-late"><path d="M14.5 10h4M21.5 10h4M18.5 15h3" fill="none"/></g><g class="f f-early"><text x="13.2" y="12.3" font-size="6.5" stroke="none">★</text><text x="20.4" y="12.3" font-size="6.5" stroke="none">★</text><path d="M15.5 13.5Q20 19 24.5 13.5Z"/></g></g>${k.gl?'<g stroke-width="1.2" fill="none"><circle cx="16.5" cy="10" r="3.2"/><circle cx="23.5" cy="10" r="3.2"/><path d="M19.7 10h.6"/></g>':''}</svg>`;
+const nmx=(a,i)=>esc(a[i]||a[1]||'');
+const prev={},fx={};let holding=0,tmr,audioOK=false;
+function famHtml(){const u=U[lg()],f=DB.fam,p=famProg().length,g=f.goal;
+  return p>=g?`<div class="fam ok">🎉 ${u.famDone}：${esc(f.name)}</div>`:`<div class="fam">👨‍👩‍👦 ${u.fam}：${esc(f.name)}　${'●'.repeat(p)}${'○'.repeat(g-p)}</div>`}
 function kid(k){
-  const L=log(k.id,dk()),s=L.length,x=S[s],g=lg(),u=U[g],T=tg(k),nm=mm(Date.now());
-  let tm='';
-  if(s==8)tm=u.bed(hm(mm(L[7])));
-  else if(s>0){const r=T[s]-nm;tm=r>=0?u.goal(hm(T[s]),r):`<span class="late">${u.late(-r)}</span>`}
-  let mood='idle',bub='';
-  if(s==8){mood='done';bub=u.trophy}
-  else if(s>0){const r=T[s]-nm;
-    if(r<0){mood='late';bub=u.zzz}
-    else if(r<=5){mood='hurry';bub=u.go}
-    else if(s>1&&T[s-1]-mm(L[s-1])>=10)bub=u.fast(T[s-1]-mm(L[s-1]))}
-  const cf=s==8?['🎉','✨','⭐','🎊','✨','🎉'].map((e,i)=>`<s class="cf" style="left:${i*16+4}%;animation-delay:${i*.35}s">${e}</s>`).join(''):'';
-  let nodes='';for(let i=0;i<=8;i++)nodes+=`<i class="${i<=s?'d':''}" style="left:${i/8*100}%"></i>`;
-  return `<section class="p" style="--c:${k.c}" data-k="${k.id}" data-s="${s}">${cf}
-<div class="hd"><span>${g=='e'?k.en:k.n}</span><span>${s}/8</span></div>
-<div class="tk">${nodes}<b class="${mood} ${s<=1?'eL':s>=7?'eR':''}" style="left:${s/8*100}%">${fig}${bub?`<u class="bub">${bub}</u>`:''}</b>${mood=='late'?`<span class="sn" style="left:calc(${s/8*100}% + 24px)">🐌</span>`:''}</div>
-<div class="mid"><div class="ic">${x[0]}</div><div class="t">${x[1][g][0]}</div><div class="sb">${x[1][g][1]}</div><div class="tm">${tm}</div></div>
-${s<8?`<button class="bt" data-k="${k.id}">${x[1][g][2]}<small>${u.hold}</small></button>`:'<div class="gap"></div>'}</section>`}
+  const r=rec(k),L=eff(k),N=L.length,dn=L.filter(s=>r.t[s.id]||r.k[s.id]).length,x=L.find(s=>!r.t[s.id]&&!r.k[s.id]);
+  const g=lg(),u=U[g],gi=LI[g],T=tgt(k),nm=nowM(),lv=lvl(goodDays(k));
+  let tm='',mood='idle',bub='',cf='',nx='',mon='';
+  let lt=0,li;for(const id in r.t)if(r.t[id]>lt){lt=r.t[id];li=id}
+  if(!x){mood='done';bub=u.trophy;tm=r.t.bed?u.bed(hm(mm(r.t.bed))):'';
+    cf=['🎉','✨','⭐','🎊','✨','🎉'].map((e,i)=>`<s class="cf" style="left:${i*16+4}%;animation-delay:${i*.35}s">${e}</s>`).join('')}
+  else if(x.id!='home'){const d=T[x.id]-nm,dur=Math.max(T[x.id]-mm(lt),1),ratio=Math.min(Math.max(d/dur,0),1);
+    tm=d>=0?u.goal(hm(T[x.id]),Math.ceil(d)):`<span class="late">${u.late(Math.ceil(-d))}</span>`;
+    if(d<0){mood='late';bub=u.zzz}else if(d<=5){mood='hurry';bub=u.go}
+    else if(li&&r.g[li]!=null&&r.g[li]-mm(lt)>=10){mood='early';bub=u.fast(Math.round(r.g[li]-mm(lt)))}
+    mon=`<span class="mon${d>=0&&d<=5?' hot':''}" style="--ms:${d<0?1.5:(.7+(1-ratio)*.8).toFixed(2)}">${MON[L.indexOf(x)%MON.length]}</span>`}
+  if(x){const n=L.find((s,i)=>i>L.indexOf(x)&&!r.k[s.id]);if(n)nx=`<div class="nx">${u.next}${nmx(n.nm,gi)}</div>`}
+  const v=x||FIN;
+  let nodes='';for(let i=0;i<=N;i++)nodes+=`<i class="${i<=dn?'d':''}" style="left:${i/N*100}%"></i>`;
+  return `<section class="p" style="--c:${k.c}" data-k="${k.id}" data-d="${dn}" data-n="${N}">${cf}
+<div class="hd"><span>${g=='e'?k.en:k.n} <small class="stc">⭐${stars(k)}</small></span><span>${dn}/${N}</span></div>
+<div class="tk">${nodes}<b class="${mood} ${dn<=1?'eL':dn>=N-1?'eR':''}" style="left:${dn/N*100}%">${fig(k,lv)}${bub?`<u class="bub">${bub}</u>`:''}</b>${mood=='late'?`<span class="sn" style="left:calc(${dn/N*100}% + 24px)">🐌</span>`:''}</div>
+<div class="mid"><div class="ic">${v.ic}${mon}</div><div class="t">${nmx(v.nm,gi)}</div><div class="sb">${nmx(v.sb,gi)}</div><div class="tm">${tm}</div>${nx}</div>
+${x?`<button class="bt" data-k="${k.id}">${nmx(x.bt,gi)}<small>${hTxt(u)}</small></button>`:'<div class="gap"></div>'}</section>`}
+function showPop(p,f){const u=U[lg()];let h='';
+  if(f.win)h=`${u.win}<br>⭐ +${f.st}`;else if(f.miss)h=u.miss;
+  if(f.unlock)h+=(h?'<br>':'')+u.unl(u.cos[f.unlock-1]);
+  if(!h)return;const e=document.createElement('div');e.className='pop';e.innerHTML=h;p.appendChild(e);setTimeout(()=>e.remove(),2300)}
 function render(){
   if(holding)return;
-  $('#app').innerHTML=K.map(kid).join('')+'<a class="pl" href="#parent">'+U[lg()].par+'</a>';
-  K.forEach(k=>{const s=log(k.id,dk()).length,b=$(`.p[data-k="${k.id}"] b`);
-    if(prev[k.id]!=null&&prev[k.id]!=s){b.style.left=prev[k.id]/8*100+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.left=s/8*100+'%'));if(s>prev[k.id]){b.classList.add('jump');setTimeout(()=>burst(b,s),850)}}
-    prev[k.id]=s})}
-function burst(b,s){const t=b.parentNode;if(!t||!t.isConnected)return;for(let i=0;i<6;i++){const e=document.createElement('span');e.className='st';e.textContent='⭐';e.style.left=s/8*100+'%';e.style.setProperty('--x',(Math.random()*80-40)+'px');e.style.setProperty('--y',(-20-Math.random()*40)+'px');t.appendChild(e);setTimeout(()=>e.remove(),1000)}}
+  $('#app').innerHTML=famHtml()+'<div class="kids">'+K.map(kid).join('')+'</div><a class="pl" href="#parent">'+U[lg()].par+'</a>'+(audioOK||DB.snd===false?'':`<a class="snd" id="snd">${U[lg()].snd}</a>`);
+  K.forEach(k=>{const p=$(`.p[data-k="${k.id}"]`),b=p.querySelector('b'),d=+p.dataset.d,N=+p.dataset.n,o=prev[k.id];
+    if(o!=null&&o!=d){b.style.left=o/N*100+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.left=d/N*100+'%'));
+      if(d>o){b.classList.add('jump');setTimeout(()=>burst(b,d/N*100),850)}}
+    prev[k.id]=d;
+    if(fx[k.id]){showPop(p,fx[k.id]);delete fx[k.id]}})}
+function burst(b,pc){const t=b.parentNode;if(!t||!t.isConnected)return;for(let i=0;i<6;i++){const e=document.createElement('span');e.className='st';e.textContent='⭐';e.style.left=pc+'%';e.style.setProperty('--x',(Math.random()*80-40)+'px');e.style.setProperty('--y',(-20-Math.random()*40)+'px');t.appendChild(e);setTimeout(()=>e.remove(),1000)}}
 function toast(m){const t=$('#ts');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2500)}
+// ===== 声音 =====
+const vl=g=>g=='e'?'en-US':g=='t'?'zh-TW':'zh-CN';
+function say(t,lang){if(!('speechSynthesis' in window))return;try{
+  const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.pitch=1.35;u.rate=.95;
+  const vs=speechSynthesis.getVoices(),lo=lang.toLowerCase(),v=vs.find(x=>x.lang.replace('_','-').toLowerCase().startsWith(lo))||vs.find(x=>x.lang.toLowerCase().startsWith(lo.slice(0,2)));
+  if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function unlock(){if(audioOK)return;audioOK=true;const el=$('#snd');if(el)el.remove();
+  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+['pointerup','click'].forEach(t=>document.addEventListener(t,unlock,{passive:true}));
+function tick(){
+  if(!audioOK||DB.snd===false||document.hidden||location.hash=='#parent')return;
+  const g=lg(),w=V[g],now=nowM();
+  for(const d in DB.said)if(d.indexOf(td())!=0)delete DB.said[d];
+  K.forEach(k=>{const r=rec(k),L=eff(k),x=L.find(s=>!r.t[s.id]&&!r.k[s.id]);
+    if(!x||x.id=='home'||x.id=='rea')return;
+    let lt=0;for(const i in r.t)lt=Math.max(lt,r.t[i]);if(!lt)return;
+    const T=tgt(k)[x.id];if(T==null)return;
+    const dur=Math.max(T-mm(lt),1),rem=T-now,nm=g=='e'?k.en:k.n,sn=x.nm[LI[g]]||x.nm[1];
+    const cps=x.id=='bed'?[['m10',rem<=10&&rem>7,w.bed10(nm)],['m0',rem<=0&&rem>-2,w.bed0(nm)]]
+      :[['half',dur>=40&&rem<=dur/2&&rem>dur/2-3,w.half(nm,sn)],['m10',dur>=25&&rem<=10&&rem>7,w.m10(nm,sn)],['m5',dur>=10&&rem<=5&&rem>3,w.m5(nm)],['m0',rem<=0&&rem>-2,w.m0(nm)],['late',rem<=-10&&rem>-12,w.late(nm)]];
+    cps.forEach(c=>{const key=td()+'|'+k.id+'|'+x.id+'|'+c[0];if(c[1]&&!DB.said[key]){DB.said[key]=1;save();say(c[2],vl(g))}})})}
+// ===== 按键 =====
 function go(id){
-  const k=K.find(x=>x.id==id),L=log(id,dk()),s=L.length;if(s>7)return;
-  const min=S[s][2];
-  if(min&&s&&Date.now()-L[s-1]<min*6e4){toast((lg()=='e'?k.en:k.n)+': '+U[lg()].wait);render();return}
-  L.push(Date.now());save();render()}
+  const k=kk(id),r=rec(k),x=eff(k).find(s=>!r.t[s.id]&&!r.k[s.id]);if(!x)return;
+  let lt=0;for(const i in r.t)lt=Math.max(lt,r.t[i]);
+  const g=lg();
+  if(lt&&Date.now()-lt<15000){toast((g=='e'?k.en:k.n)+': '+U[g].wait);render();return}
+  const T=tgt(k),now=nowM(),nm=g=='e'?k.en:k.n,lb=lvl(goodDays(k));let st=0;
+  if(x.id!='home'&&T[x.id]!=null&&now<=T[x.id])st=T[x.id]-now>=10?2:1;
+  r.t[x.id]=Date.now();if(T[x.id]!=null)r.g[x.id]=T[x.id];if(st)r.s[x.id]=st;
+  const la=lvl(goodDays(k));
+  fx[id]={win:x.id!='home'&&st>0,miss:x.id!='home'&&st==0,st:st,unlock:la>lb?la:0};
+  save();render();
+  if(audioOK&&DB.snd!==false){if(x.id=='home')say(V[g].start(nm),vl(g));else if(st>0)say(V[g].win(nm),vl(g))}}
 document.addEventListener('pointerdown',e=>{
   const b=e.target.closest('.bt');if(!b)return;
-  holding=1;b.classList.add('h');tmr=setTimeout(()=>{holding=0;go(b.dataset.k)},1000)});
+  const ms=hms();
+  if(ms==0){go(b.dataset.k);return}
+  holding=1;b.style.setProperty('--hd',ms+'ms');b.classList.add('h');b.closest('.p').classList.add('hold');
+  tmr=setTimeout(()=>{holding=0;go(b.dataset.k)},ms)});
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{
   if(!holding)return;holding=0;clearTimeout(tmr);
-  document.querySelectorAll('.bt.h').forEach(b=>b.classList.remove('h'))}));
+  document.querySelectorAll('.bt.h').forEach(b=>b.classList.remove('h'));document.querySelectorAll('.p.hold').forEach(q=>q.classList.remove('hold'))}));
 document.oncontextmenu=e=>e.preventDefault();
-// 家长页
-const lg=()=>DB.lang||'s';
-let unlocked=false;
+// ===== 家长页 =====
+let unlocked=false,mode='base',dr=null;
+const FR='畫課鋼運動務數閱讀書寫練學習語體樂電腦圖藝術師補時間關過門開點會買個們這說對應該還從裡麼為',TO='画课钢运动务数阅读书写练学习语体乐电脑图艺术师补时间关过门开点会买个们这说对应该还从里么为';
+const simp=s=>[...s].map(c=>{const i=FR.indexOf(c);return i<0?c:TO[i]}).join('');
 function setLang(x){DB.lang=x;save();parent()}
-function undo(id){const L=log(id,dk());if(L.length){L.pop();save()}parent()}
+function setMode(m){mode=m;parent()}
+function setSnd(v){DB.snd=v;save();parent()}
+function setHold(ms){DB.hold=ms;save();parent()}
+function testSnd(){audioOK=true;const g=lg(),k=K[0];say(V[g].win(g=='e'?k.en:k.n),vl(g))}
+function undo(id){const r=rec(kk(id));let lt=0,li;for(const i in r.t)if(r.t[i]>lt){lt=r.t[i];li=i}if(li){delete r.t[li];delete r.g[li];delete r.s[li];save()}parent()}
 function gate(){$('#app').innerHTML=`<div class="pv"><h1>家長頁</h1><p>${DB.pin?'請輸入密碼':'請先設定 4 位數密碼'}</p><p><input id="pin" type="password" inputmode="numeric" maxlength="4" style="width:110px;font-size:22px;letter-spacing:6px"> <button onclick="chk()">確定</button> <button onclick="location.hash=''">回孩子畫面</button></p><p id="pe" style="color:#ffb4b4"></p></div>`}
 function chk(){const v=$('#pin').value;if(!/^\d{4}$/.test(v)){$('#pe').textContent='請輸入 4 位數字';return}if(!DB.pin){DB.pin=v;save();unlocked=true;parent();return}if(v===DB.pin){unlocked=true;parent()}else $('#pe').textContent='密碼不對'}
-function parent(){if(!unlocked){gate();return}
-  let h='<div class="pv"><h1>家長頁</h1><p><button onclick="location.hash=\'\'">回孩子畫面</button><button onclick="print()">列印本週</button></p><p>孩子畫面語言：'+[['s','简体'],['t','繁體'],['e','English']].map(a=>`<button onclick="setLang('${a[0]}')">${lg()==a[0]?'✔ ':''}${a[1]}</button>`).join('')+'</p><p>'+K.map(k=>`<button onclick="undo('${k.id}')">${k.n} 退回上一關（目前 ${log(k.id,dk()).length}/8）</button>`).join('')+'</p>';
-  K.forEach(k=>{
-    const T=tg(k),ds=Object.keys(DB.days).filter(d=>(DB.days[d][k.id]||[]).length).sort().reverse().slice(0,7);
-    h+=`<h2>${k.n}　功課時間 <input type="number" min="10" max="240" step="10" value="${hwOf(k)}" onchange="DB.hw['${k.id}']=+this.value;save();parent()"> 分鐘</h2><table><tr><th>日期</th>`+N.map(n=>`<th>${n}</th>`).join('')+'</tr>';
-    const sum=Array(8).fill(0),cnt=Array(8).fill(0);
-    ds.forEach(d=>{const L=DB.days[d][k.id];
-      h+=`<tr><td>${d.slice(5)}</td>`+N.map((_,i)=>{
-        if(L[i]==null)return'<td>-</td>';
-        const m=mm(L[i]);sum[i]+=m;cnt[i]++;
-        return`<td>${hm(m)}${i?(m>T[i]?' ✗':' ✓'):''}</td>`}).join('')+'</tr>'});
-    h+='<tr class="av"><td>平均</td>'+sum.map((s,i)=>`<td>${cnt[i]?hm(Math.round(s/cnt[i])):'-'}</td>`).join('')+'</tr></table>'});
-  h+='<p style="margin-top:16px"><small>✓ 準時　✗ 晚於目標時間。每個孩子的目標時間依功課時間自動推算。</small></p><p><button onclick="if(confirm(\'清除今天的記錄？\')){delete DB.days[dk()];save();parent()}">清除今天記錄（測試用）</button></p></div>';
+function setv(id,sid,v,isT){const k=kk(id);let x=isT?(+v.split(':')[0]*60+ +v.split(':')[1]):+v;if(isNaN(x)||x<0)return;if(isT&&x<240)x+=1440;
+  if(mode=='today')rec(k).ov[sid]=x;else{const c=cfg(id);if(sid=='bed')c.bed=x;else{const s=c.steps.find(s=>s.id==sid);if(s.at!=null)s.at=x;else s.m=x}}
+  save();parent()}
+function skip(id,sid){const r=rec(kk(id));if(r.k[sid])delete r.k[sid];else r.k[sid]=1;save();parent()}
+function mv(id,i,d){const a=cfg(id).steps;if(i+d<0||i+d>=a.length)return;a.splice(i+d,0,a.splice(i,1)[0]);save();parent()}
+function del(id,i){const a=cfg(id).steps;if(confirm('刪除「'+a[i].nm[1]+'」？'))a.splice(i,1);save();parent()}
+function clr(id){rec(kk(id)).ov={};save();parent()}
+function dstart(e,id,i){e.preventDefault();dr={id:id,i:i,to:i};try{e.target.setPointerCapture(e.pointerId)}catch(x){}const r=$(`.row[data-k="${id}"][data-i="${i}"]`);if(r)r.classList.add('dg')}
+document.addEventListener('pointermove',e=>{if(!dr)return;const el=document.elementFromPoint(e.clientX,e.clientY),row=el&&el.closest('.row');
+  document.querySelectorAll('.row.ov').forEach(x=>x.classList.remove('ov'));if(row&&row.dataset.k==dr.id&&row.dataset.i!=null){dr.to=+row.dataset.i;row.classList.add('ov')}});
+document.addEventListener('pointerup',()=>{if(!dr)return;const d=dr;dr=null;if(d.to!=d.i){const a=cfg(d.id).steps;a.splice(d.to,0,a.splice(d.i,1)[0]);save()}parent()});
+function addStep(){const nt=$('#nt').value.trim();if(!nt){alert('請輸入關卡名稱（繁體）');return}
+  const ns=$('#ns').value.trim()||simp(nt),ne=$('#ne').value.trim()||nt,ic=$('#ni').value.trim()||'⭐',m=+$('#nmin').value||20,who=$('#nk').value;
+  K.filter(k=>who=='all'||who==k.id).forEach(k=>{const c=cfg(k.id);if(c.steps.length>=10){alert(k.n+' 最多 10 個關卡');return}
+    c.steps.push(Object.assign({id:'c'+Date.now().toString(36)+k.id,ic:ic,nm:[ns,nt,ne],sb:['','',''],bt:['做完了','做完了','Done'],m:m},$('#nsc').value=='today'?{day:td()}:{}))});
+  save();parent()}
+// 奖励
+function redeem(id,i){const k=kk(id),it=DB.shop[i];if(stars(k)<it.c)return;if(!confirm(k.n+' 兌換「'+it.n+'」（−'+it.c+'⭐）？'))return;(DB.spent[id]=DB.spent[id]||[]).push({d:td(),n:it.n,c:it.c});save();parent()}
+function adj(id,v){DB.adj[id]=(DB.adj[id]||0)+v;save();parent()}
+function shopSet(i,f,v){DB.shop[i][f]=f=='c'?Math.max(1,+v||1):v;save();parent()}
+function shopDel(i){DB.shop.splice(i,1);save();parent()}
+function shopAdd(){const n=$('#shn').value.trim(),c=+$('#shc').value;if(!n||!(c>0)){alert('請填項目名稱和星星數');return}DB.shop.push({n:n,c:c});save();parent()}
+function famSet(f,v){DB.fam[f]=f=='goal'?Math.min(10,Math.max(1,+v||5)):v;save();parent()}
+function famRedeem(){const p=famProg();if(p.length<DB.fam.goal)return;if(!confirm('兌換家庭獎勵並重新開始累積？'))return;DB.famUsed=DB.famUsed.concat(p.slice(0,DB.fam.goal));save();parent()}
+function delDay(){const d=$('#dd').value;if(!d)return;if(confirm('刪除 '+d+' 的記錄？')){delete DB.days[d];save();parent()}}
+function resetAll(){if(!confirm('清除所有記錄？星星、造型天數、家庭進度、兌換紀錄都會歸零（設定和密碼會保留）'))return;if(!confirm('再確認一次：真的全部清除？'))return;DB.days={};DB.spent={};DB.adj={};DB.famUsed=[];DB.said={};save();parent()}
+function rewards(){
+  const f=DB.fam,p=famProg().length,H=hms();
+  let h=`<div class="rw nop"><b>🔊 聲音與按鈕</b><p>報時聲音：<button class="${DB.snd!==false?'on':''}" onclick="setSnd(true)">開</button><button class="${DB.snd===false?'on':''}" onclick="setSnd(false)">關</button><button onclick="testSnd()">測試聲音</button></p><p>按鈕方式：${[[0,'輕按一下'],[500,'按住0.5秒'],[1000,'按住1秒']].map(a=>`<button class="${H==a[0]?'on':''}" onclick="setHold(${a[0]})">${a[1]}</button>`).join('')}</p></div>`;
+  h+=`<div class="rw nop"><b>⭐ 星星存摺</b><p><small>準時過關 +1，比目標早 10 分鐘以上 +2，晚了沒有（不扣）。兌換由家長按。</small></p>`;
+  K.forEach(k=>{const n=stars(k),gd=goodDays(k),lv=lvl(gd),nx=LV[lv];
+    h+=`<p><b>${k.n}</b>　⭐ ${n}　<button onclick="adj('${k.id}',1)">+1</button><button onclick="adj('${k.id}',-1)">−1</button>　造型 ${lv}/3（準時睡覺 ${gd} 天${nx?`，再 ${nx-gd} 天解鎖${U.t.cos[lv]}`:'，全部解鎖'}）</p><p>${DB.shop.map((it,i)=>`<button ${n<it.c?'disabled':''} onclick="redeem('${k.id}',${i})">${esc(it.n)}（${it.c}⭐）</button>`).join('')}</p>`;
+    const sp=(DB.spent[k.id]||[]).slice(-3).reverse();if(sp.length)h+=`<p><small>最近兌換：${sp.map(x=>x.d.slice(5)+' '+esc(x.n)).join('、')}</small></p>`});
+  h+=`<p><b>兌換項目</b></p>`+DB.shop.map((it,i)=>`<div class="row"><input value="${esc(it.n)}" onchange="shopSet(${i},'n',this.value)"><input type="number" min="1" value="${it.c}" onchange="shopSet(${i},'c',this.value)">⭐<button onclick="shopDel(${i})">刪除</button></div>`).join('')+`<div class="row"><input id="shn" placeholder="新項目"><input id="shc" type="number" min="1" value="10">⭐<button onclick="shopAdd()">新增項目</button></div></div>`;
+  h+=`<div class="rw nop"><b>👨‍👩‍👦 兄弟合作目標</b><p><small>兩個人當天都準時到「睡前」那一關，就累積 1 天。</small></p><p>獎勵：<input value="${esc(f.name)}" onchange="famSet('name',this.value)">　要累積 <input type="number" min="1" max="10" value="${f.goal}" onchange="famSet('goal',this.value)"> 天　目前 ${p} 天 <button ${p<f.goal?'disabled':''} onclick="famRedeem()">兌換並重新開始</button></p></div>`;
+  return h}
+function editor(k){const c=cfg(k.id),r=rec(k);
+  let h=`<h2>${k.n}　關卡（${mode=='today'?'只改今天':'平常設定'}）</h2>`;
+  const inp=s=>{const x=val(k,s),o=r.ov[s.id]!=null&&mode=='today'?' ★':'';
+    return (isAt(s)?`結束 <input type="time" value="${hm(x)}" onchange="setv('${k.id}','${s.id}',this.value,1)">`:`<input type="number" min="1" max="240" step="5" value="${x}" onchange="setv('${k.id}','${s.id}',this.value)"> 分鐘`)+o};
+  c.steps.forEach((s,i)=>{h+=`<div class="row" data-k="${k.id}" data-i="${i}"><span class="dh" onpointerdown="dstart(event,'${k.id}',${i})">≡</span><button onclick="mv('${k.id}',${i},-1)">↑</button><button onclick="mv('${k.id}',${i},1)">↓</button><span>${s.ic} ${esc(s.nm[1])}${s.day?'（今天）':''}</span>${inp(s)}<button onclick="skip('${k.id}','${s.id}')">${r.k[s.id]?'取消跳過':'跳過今天'}</button><button onclick="del('${k.id}',${i})">刪除</button></div>`});
+  h+=`<div class="row"><span>🧴 睡前（固定最後）</span>${inp(END)}</div><button onclick="clr('${k.id}')">清除${k.n}今天的調整</button>`;return h}
+function histTable(k){
+  const ds=Object.keys(DB.days).filter(d=>DB.days[d][k.id]&&Object.keys(DB.days[d][k.id].t).length).sort().reverse().slice(0,7);
+  const ids=['home'].concat(cfg(k.id).steps.map(s=>s.id),['bed']);ds.forEach(d=>{const R=DB.days[d][k.id];Object.keys(R.t).concat(Object.keys(R.k)).forEach(i=>{if(!ids.includes(i))ids.splice(ids.length-1,0,i)})});
+  const name=id=>{const s=cfg(k.id).steps.find(s=>s.id==id)||BI.find(s=>s.id==id);return id=='home'?'到家':id=='bed'?'晚安':s?esc(s.nm[1]):'(已刪)'};
+  let h=`<h2>${k.n}　最近記錄</h2><div class="sc"><table><tr><th>日期</th>`+ids.map(i=>`<th>${name(i)}</th>`).join('')+'</tr>';
+  const sum={},cnt={};
+  ds.forEach(d=>{const R=DB.days[d][k.id];h+=`<tr><td>${d.slice(5)}</td>`+ids.map(i=>{if(R.k[i])return'<td>跳過</td>';if(R.t[i]==null)return'<td>-</td>';
+    const m=mm(R.t[i]);sum[i]=(sum[i]||0)+m;cnt[i]=(cnt[i]||0)+1;return`<td>${hm(m)}${R.g&&R.g[i]!=null?(m>R.g[i]?' ✗':' ✓'):''}</td>`}).join('')+'</tr>'});
+  return h+'<tr class="av"><td>平均</td>'+ids.map(i=>`<td>${cnt[i]?hm(Math.round(sum[i]/cnt[i])):'-'}</td>`).join('')+'</tr></table></div>'}
+function parent(){
+  if(!unlocked){gate();return}
+  const em=['🎨','📚','⚽','🧹','🎻','🏊','💃','✂️','🎮','📝'].map(e=>`<button onclick="$('#ni').value='${e}'">${e}</button>`).join('');
+  let h=`<div class="pv"><h1>家長頁</h1><p class="nop"><button onclick="location.hash=''">回孩子畫面</button><button onclick="print()">列印本週</button></p>
+<p class="nop">孩子畫面語言：${[['s','简体'],['t','繁體'],['e','English']].map(a=>`<button class="${lg()==a[0]?'on':''}" onclick="setLang('${a[0]}')">${a[1]}</button>`).join('')}</p>
+<p class="nop">${K.map(k=>`<button onclick="undo('${k.id}')">${k.n} 退回上一關</button>`).join('')}</p>
+${rewards()}
+<div class="nop"><p>修改範圍：<button class="${mode=='base'?'on':''}" onclick="setMode('base')">平常設定（每天）</button><button class="${mode=='today'?'on':''}" onclick="setMode('today')">只改今天</button></p>
+<p><small>排序、新增、刪除都是長期的；時間數字依上面的範圍。★ 表示今天有臨時調整。</small></p>${K.map(editor).join('')}
+<div class="add"><b>＋ 新增關卡</b><p>名稱（繁體）<input id="nt" oninput="if(!$('#ns').dataset.m)$('#ns').value=simp(this.value)"> 簡體 <input id="ns" oninput="this.dataset.m=1"> English（選填）<input id="ne"></p>
+<p>圖示 <input id="ni" value="⭐" style="width:60px"> ${em}</p>
+<p>分鐘 <input id="nmin" type="number" value="20" min="1" max="240"> 　誰 <select id="nk"><option value="all">兩個都有</option>${K.map(k=>`<option value="${k.id}">${k.n}</option>`).join('')}</select> 　<select id="nsc"><option value="always">每天</option><option value="today">只有今天</option></select> <button onclick="addStep()">新增</button></p></div></div>
+${K.map(histTable).join('')}
+<p class="nop" style="margin-top:16px"><small>✓ 準時　✗ 晚於當時的目標時間。</small></p><p class="nop"><button onclick="if(confirm('清除今天的記錄？')){delete DB.days[td()];save();parent()}">清除今天記錄（測試用）</button></p>
+<p class="nop">刪除某一天的記錄：<select id="dd">${Object.keys(DB.days).sort().reverse().map(d=>`<option value="${d}">${d}</option>`).join('')}</select><button onclick="delDay()">刪除這天</button></p>
+<p class="nop"><button onclick="resetAll()">清除所有記錄</button> <small>星星、造型天數、家庭進度、兌換紀錄全部歸零；設定、密碼、兌換項目會保留。</small></p></div>`;
   $('#app').innerHTML=h}
 const route=()=>{if(location.hash=='#parent')parent();else{unlocked=false;render()}};
 window.onhashchange=route;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)route()});
-setInterval(()=>{if(location.hash!='#parent')render()},20000);
+setInterval(()=>{if(location.hash!='#parent')render()},15000);
+setInterval(tick,5000);
 route();
 </script></body></html>
