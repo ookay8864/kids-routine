@@ -83,6 +83,10 @@ s.cf{position:absolute;top:-24px;text-decoration:none;font-size:22px;animation:f
 @media (min-width:700px) and (orientation:landscape){.kids:not(.one){flex-direction:row}}
 @media (min-width:700px) and (orientation:portrait){.kids:not(.one) .sb{display:none}}
 @media (max-width:699px){.hd{font-size:18px}.fam{font-size:13px}.sb{display:none}}
+#tabs{flex:none;display:flex;gap:6px}#tabs:empty{display:none}
+.tb{flex:1;padding:8px 4px;border-radius:12px;border:2px solid var(--c);background:#272c63;color:var(--c);font-weight:800;font-size:17px}
+.tb.on{background:var(--c);color:#1b1f4b}
+@media (max-width:699px){#fam{display:none}#app{gap:6px;padding:max(5px,env(safe-area-inset-top)) 5px max(5px,env(safe-area-inset-bottom))}.p{padding:6px 8px 8px;border-radius:18px}.dt{min-width:44px;min-height:44px}}
 /* ===== 英文句子 ===== */
 .en{position:absolute;left:0;top:0;right:0;bottom:0;background:var(--card);z-index:8;padding:14px 18px;display:flex;flex-direction:column;gap:12px;overflow:auto}
 .eh{font-size:clamp(20px,3.4vh,30px);font-weight:800;color:var(--c)}
@@ -305,13 +309,19 @@ function anim(k){const p=$(`.p[data-k="${k.id}"]`),f=p&&p.querySelector('.fg');
   if(p&&fx[k.id]){const q=fx[k.id];showPop(p,q);if(q.win||q.ok||q.sent)burst(p);delete fx[k.id]}}
 function fitRings(){document.querySelectorAll('.rgw').forEach(w=>{const s=Math.floor(Math.min(w.clientWidth,w.clientHeight));if(s>40)w.firstElementChild.style.setProperty('--rs',s+'px')})}
 window.addEventListener('resize',fitRings);window.addEventListener('orientationchange',()=>setTimeout(fitRings,300));
+const phone=()=>window.innerWidth<700;
+const view=()=>(DB.pv&&kk(DB.pv))?DB.pv:'h';
+const KV=()=>DB.only?KS():(phone()?[kk(view())]:K);
+function tabsHtml(){if(DB.only||!phone())return'';const g=lg();return K.map(k=>`<button class="tb${view()==k.id?' on':''}" style="--c:${k.c}" data-tab="${k.id}">${g=='e'?k.en:k.n} ⭐${stars(k)}</button>`).join('')}
 function shell(){const one=!!DB.only;
-  $('#app').innerHTML=(one?'':'<div id="fam"></div>')+`<div class="kids${one?' one':''}"></div><a class="pl" href="#parent">${U[lg()].par}</a>`+(audioOK||DB.snd===false?'':`<a class="snd" id="snd">${U[lg()].snd}</a>`)}
+  $('#app').innerHTML=(one?'':'<div id="fam"></div>')+'<div id="tabs"></div>'+`<div class="kids${KV().length==1?' one':''}"></div><a class="pl" href="#parent">${U[lg()].par}</a>`+(audioOK||DB.snd===false?'':`<a class="snd" id="snd">${U[lg()].snd}</a>`)}
 function render(){
   if(holding)return;
   if(!$('#app .kids'))shell();
   const f=$('#fam');if(f)f.innerHTML=famHtml();
-  KS().forEach(k=>{const old=$(`.p[data-k="${k.id}"]`),r=rec(k);
+  const tb=$('#tabs');if(tb)tb.innerHTML=tabsHtml();
+  const kv=KV();document.querySelectorAll('.p').forEach(q=>{if(!kv.some(k=>k.id==q.dataset.k))q.remove()});
+  kv.forEach(k=>{const old=$(`.p[data-k="${k.id}"]`),r=rec(k);
     if(old&&r.pe&&old.querySelector('.en'))return;
     const h=kid(k);if(old)old.outerHTML=h;else $('.kids').insertAdjacentHTML('beforeend',h);
     anim(k)});
@@ -382,7 +392,9 @@ function act(a){const t=a.dataset.a,host=a.closest('[data-k]'),k=host&&kk(host.d
   else if(t=='hint'){const c=$('#chs-'+k.id);if(c){c.hidden=!c.hidden;HINT[k.id]=1}}
   else if(t=='send')sendEn(k);
   else if(t=='skip'){const r=rec(k);delete r.pe;ENV[k.id]='';save();render()}}
-document.addEventListener('click',e=>{const d=e.target.closest('.dt');if(d){if(!d.disabled)pick(d.dataset.k,d.dataset.s);return}
+let wasPhone=phone();window.addEventListener('resize',()=>{if(phone()!=wasPhone){wasPhone=phone();if(location.hash!='#parent'){shell();render()}}});
+document.addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if(tb){DB.pv=tb.dataset.tab;save();render();return}
+  const d=e.target.closest('.dt');if(d){if(!d.disabled)pick(d.dataset.k,d.dataset.s);return}
   const a=e.target.closest('[data-a]');if(a)act(a)});
 document.addEventListener('input',e=>{const i=e.target.id||'';if(i.indexOf('ei-')==0)updSend(kk(i.slice(3)))});
 document.addEventListener('keydown',e=>{const i=(e.target&&e.target.id)||'';if(e.key=='Enter'&&i.indexOf('ei-')==0){const k=kk(i.slice(3));if(curVal(k).length>=2)sendEn(k)}});
