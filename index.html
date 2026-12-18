@@ -120,8 +120,15 @@ s.cf{position:absolute;top:-24px;text-decoration:none;font-size:22px;animation:f
 .fb{flex:none;display:flex;gap:10px;width:100%}
 .fb button{flex:1;height:clamp(46px,7vh,64px);border:0;border-radius:14px;background:var(--c);color:#1b1f4b;font-weight:800;font-size:clamp(16px,2.6vh,24px)}
 /* ===== 家長頁 ===== */
-.pv p{margin:6px 0}
-.pv{padding:16px;font:15px/1.5 system-ui,"PingFang TC",sans-serif;-webkit-user-select:text;user-select:text;overflow:auto;height:100%;background:var(--bg)}
+.pv p{margin:8px 0}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:10px}.ptop h1{margin:0}
+.tabs{display:flex;gap:6px;position:sticky;top:-16px;z-index:5;background:var(--bg);padding:8px 0}
+.pv .tabs button{flex:1;font-size:18px;padding:12px 4px;margin:0;border-radius:12px}
+.seg{display:flex;gap:6px}.pv .seg button{flex:1;font-size:17px;padding:12px 6px;margin:0}
+.hint,.pv small{color:#b9bff0;font-size:13px}
+.rw.danger{border-color:#ff8a8a;background:rgba(255,100,100,.08)}.pv button.red{background:#c0392b;color:#fff}
+.pv details.add summary{cursor:pointer;font-size:16px;padding:4px 0}
+.pv{padding:16px;font:16px/1.5 system-ui,"PingFang TC",sans-serif;-webkit-user-select:text;user-select:text;overflow:auto;height:100%;background:var(--bg)}
 .pv h1{font-size:22px;margin-bottom:8px}.pv h2{font-size:18px;margin:18px 0 6px}
 .pv table{border-collapse:collapse;width:100%;font-size:13px}
 .pv th,.pv td{border:1px solid #6d73b8;padding:4px 6px;text-align:center;white-space:nowrap}
@@ -131,7 +138,7 @@ s.cf{position:absolute;top:-24px;text-decoration:none;font-size:22px;animation:f
 .pv button[disabled]{opacity:.35}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;border:1px solid #6d73b8;margin:4px 0;border-radius:8px}
 .row.dg{opacity:.4}.row.ov{background:#3a4090}
-.rw{border:1px solid #6d73b8;border-radius:8px;padding:10px;margin:12px 0}
+.rw{border:1px solid #6d73b8;border-radius:12px;padding:12px;margin:14px 0;background:rgba(255,255,255,.04)}
 .dh{touch-action:none;font-size:24px;padding:2px 10px;cursor:grab}
 .add{border:1px dashed #6d73b8;border-radius:8px;padding:8px;margin-top:10px}
 .sc{overflow-x:auto}
@@ -422,7 +429,7 @@ function wecom(text){const h=DB.hook;if(!h)return false;const parts=[];let s=tex
   while(s.length>3000){let i=s.lastIndexOf('\n',3000);if(i<500)i=3000;parts.push(s.slice(0,i));s=s.slice(i)}parts.push(s);
   parts.forEach((c,i)=>setTimeout(()=>{try{fetch(h,{method:'POST',mode:'no-cors',body:JSON.stringify({msgtype:'markdown',markdown:{content:c}})})}catch(e){}},i*400));return true}
 function sendMom(k){const r=rec(k),u=U[lg()],P=paragraph(k);if(!P.length)return;
-  const txt='**'+k.en+'（'+k.n+'） '+td()+' English diary**\n'+P.join('\n')+'\n⭐ '+stars(k);
+  const txt='**🏠 回家 routine｜'+k.en+'（'+k.n+'歲） '+td()+'**\n'+P.join('\n')+'\n⭐ '+stars(k);
   if(r.mom&&Date.now()-r.mom<20000){toast(u.momOk);return}
   if(DB.hook){wecom(txt);r.mom=Date.now();save();toast(u.momOk)}else shareText(k.en+' '+td()+'\n'+P.join('\n'),k.en+' English diary')}
 // ===== 拖火柴人到某一關 =====
@@ -456,7 +463,8 @@ document.addEventListener('click',e=>{const mw=e.target.closest('.mw');if(mw){co
   const a=e.target.closest('[data-a]');if(a)act(a)});
 document.oncontextmenu=e=>e.preventDefault();
 // ===== 家长页 =====
-let unlocked=false,mode='base',dr=null;
+let unlocked=false,mode='base',dr=null,ptab='steps';
+function setTab(t){ptab=t;parent();const a=$('.pv');if(a)a.scrollTop=0}
 const FR='畫課鋼運動務數閱讀書寫練學習語體樂電腦圖藝術師補時間關過門開點會買個們這說對應該還從裡麼為',TO='画课钢运动务数阅读书写练学习语体乐电脑图艺术师补时间关过门开点会买个们这说对应该还从里么为';
 const simp=s=>[...s].map(c=>{const i=FR.indexOf(c);return i<0?c:TO[i]}).join('');
 function setLang(x){DB.lang=x;save();parent()}
@@ -498,18 +506,20 @@ function shopAdd(){const n=$('#shn').value.trim(),c=+$('#shc').value;if(!n||!(c>
 function famSet(f,v){DB.fam[f]=f=='goal'?Math.min(10,Math.max(1,+v||5)):v;save();parent()}
 function famRedeem(){const p=famProg();if(p.length<DB.fam.goal)return;if(!confirm('兌換家庭獎勵並重新開始累積？'))return;DB.famUsed=DB.famUsed.concat(p.slice(0,DB.fam.goal));save();parent()}
 function delDay(){const d=$('#dd').value;if(!d)return;if(confirm('刪除 '+d+' 的記錄？')){delete DB.days[d];save();parent()}}
-function resetAll(){if(!confirm('清除所有記錄？星星、造型天數、家庭進度、兌換紀錄、英文句子都會歸零（設定和密碼會保留）'))return;if(!confirm('再確認一次：真的全部清除？'))return;DB.days={};DB.spent={};DB.adj={};DB.famUsed=[];DB.said={};save();parent()}
+function resetAll(){if(!confirm('清除全部測試記錄？所有天的記錄、星星、造型天數、兄弟合作進度、兌換紀錄、英文句子都會歸零（設定和密碼會保留）'))return;if(!confirm('再確認一次：真的全部清除？'))return;DB.days={};DB.spent={};DB.adj={};DB.famUsed=[];DB.said={};DB.pv=DB.pv;save();parent()}
 function setHook(){const v=$('#hook').value.trim();if(v&&v.indexOf('https://')!=0){alert('網址要以 https:// 開頭');return}DB.hook=v;save();parent()}
 function testHook(){const v=$('#hook').value.trim();if(!v){alert('請先填入網址');return}DB.hook=v;save();wecom('**routine 測試**\n這台 iPad 可以傳訊息給媽媽了');alert('已送出測試訊息，請看企業微信有沒有收到')}
-function hookBox(){return `<div class="rw nop"><b>📨 傳給媽媽（企業微信）</b><p>機器人網址：<input id="hook" type="password" value="${esc(DB.hook||'')}" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=…" style="max-width:100%;width:420px"> <button onclick="setHook()">儲存</button><button onclick="testHook()">測試傳送</button></p><p><small>孩子做完全部關卡後按「Send to Mom」，今天的英文句子就會傳到你的企業微信。網址只存在這台 iPad 裡，不會放進網頁程式，也不會上傳 GitHub，每台 iPad 各填一次。可以和良知旋轉盤用同一個機器人。沒填網址的話，按鈕會改成跳出系統的分享選單。</small></p></div>`}
+function hookBox(){return `<div class="rw nop"><b>📨 傳給媽媽（企業微信）</b><p class="hint">孩子做完後按「Send to Mom」，就傳到你的企業微信。</p><p>機器人網址：<input id="hook" type="password" value="${esc(DB.hook||'')}" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=…" style="max-width:100%;width:420px"> <button onclick="setHook()">儲存</button><button onclick="testHook()">測試傳送</button></p><p><small>網址只存在這台 iPad 裡，不會放進網頁程式，也不會上傳 GitHub，每台 iPad 各填一次。可以和良知旋轉盤用同一個機器人。沒填網址的話，按鈕會改成跳出系統的分享選單。</small></p></div>`}
 function device(){const tx=k=>((DB.tx&&DB.tx[k.id])||'c')=='c'?'c':'w';
   return `<div class="rw nop"><b>📱 這台 iPad</b><p>顯示：<button class="${!DB.only?'on':''}" onclick="setOnly('')">兩個孩子</button>${K.map(k=>`<button class="${DB.only==k.id?'on':''}" onclick="setOnly('${k.id}')">只有${k.n}</button>`).join('')}</p>
 <p><small>一人一台 iPad：每台各自存自己的記錄、星星、設定和密碼，不會互相同步。也可以用網址直接指定：網址後面加 ?k=h（澔澔）或 ?k=r（彥霆）。兄弟合作目標只有「兩個孩子」在同一台時才會計算。</small></p>
 <p>英文句子程度：${KS().map(k=>`${k.n} <button class="${tx(k)=='c'?'on':''}" onclick="setTx('${k.id}','c')">1 選整句</button><button class="${tx(k)=='w'?'on':''}" onclick="setTx('${k.id}','w')">2 單字積木</button>`).join('　')}</p></div>`}
-function rewards(){
-  const f=DB.fam,p=famProg().length,H=hms();
+function soundBox(){
+  const H=hms();
   let h=`<div class="rw nop"><b>🔊 聲音與按鈕</b><p>報時聲音：<button class="${DB.snd!==false?'on':''}" onclick="setSnd(true)">開</button><button class="${DB.snd===false?'on':''}" onclick="setSnd(false)">關</button><button onclick="testSnd()">測試聲音</button></p><p>按鈕方式：${[[0,'輕按一下'],[500,'按住0.5秒'],[1000,'按住1秒']].map(a=>`<button class="${H==a[0]?'on':''}" onclick="setHold(${a[0]})">${a[1]}</button>`).join('')}</p></div>`;
-  h+=device()+hookBox();
+  return h}
+function starBox(){
+  const f=DB.fam,p=famProg().length;let h='';
   h+=`<div class="rw nop"><b>⭐ 星星存摺</b><p><small>不計時關卡 +1；作業、鋼琴在時間內完成 +2、超時 +1；選修加分關 +2；寫完英文句子 +1；睡前準時 +1，晚了 0（都不扣）。兌換由家長按。</small></p>`;
   KS().forEach(k=>{const n=stars(k),gd=goodDays(k),lv=lvl(gd),nx=LV[lv];
     h+=`<p><b>${k.n}</b>　⭐ ${n}　<button onclick="adj('${k.id}',1)">+1</button><button onclick="adj('${k.id}',-1)">−1</button>　造型 ${lv}/3（準時睡覺 ${gd} 天${nx?`，再 ${nx-gd} 天解鎖${U.t.cos[lv]}`:'，全部解鎖'}）</p><p>${DB.shop.map((it,i)=>`<button ${n<it.c?'disabled':''} onclick="redeem('${k.id}',${i})">${esc(it.n)}（${it.c}⭐）</button>`).join('')}</p>`;
@@ -542,26 +552,36 @@ function sentSheet(k){const ds=Object.keys(DB.days).filter(d=>{const R=DB.days[d
 function weekText(){return KS().map(k=>Object.keys(DB.days).filter(d=>paragraph(k,d).length).sort().slice(-7).map(d=>k.en+' '+d+'\n'+paragraph(k,d).join('\n')).join('\n\n')).filter(Boolean).join('\n\n')}
 function shareWeek(){const t=weekText();if(!t){alert('還沒有句子');return}shareText(t,'English sentences')}
 function printEn(){document.body.classList.add('pe');setTimeout(()=>{print();setTimeout(()=>document.body.classList.remove('pe'),800)},60)}
+function dangerBox(){return `<div class="rw nop danger"><b>🧹 清除測試資料</b><p class="hint">只清除這台裝置上的資料。關卡、時間、企業微信網址、這台 iPad 模式、密碼都會保留。</p>
+<p><button onclick="if(confirm('清除今天的記錄？孩子今天可以重新開始。')){delete DB.days[td()];save();parent()}">🧹 只清除今天</button>
+<button class="red" onclick="resetAll()">🧹 清除全部測試記錄（含星星）</button></p>
+<p class="hint">「全部」會清掉：所有天的記錄、星星、造型天數、兄弟合作進度、兌換紀錄、英文句子。</p>
+<p>只刪某一天：<select id="dd">${Object.keys(DB.days).sort().reverse().map(d=>`<option value="${d}">${d}</option>`).join('')}</select><button onclick="delDay()">刪除這天</button></p></div>`}
+function tabSteps(){
+  const em=['🎨','📚','⚽','🧹','🎻','🏊','💃','✂️','🎮','📝'].map(e=>`<button onclick="$('#ni').value='${e}'">${e}</button>`).join('');
+  return `<div class="nop"><div class="seg"><button class="${mode=='base'?'on':''}" onclick="setMode('base')">📅 平常設定（每天都一樣）</button><button class="${mode=='today'?'on':''}" onclick="setMode('today')">📍 只改今天</button></div>
+<p class="hint">${mode=='today'?'現在改的時間只影響今天，明天會回到平常設定。有 ★ 的表示今天有臨時調整。':'現在改的是每天的平常設定。用 ≡ 拖曳或 ↑↓ 調整順序，順序就是圈圈上順時針的位置。'}</p>
+<p>${KS().map(k=>`<button onclick="undo('${k.id}')">↩ ${k.n} 退回上一關</button>`).join('')}</p>
+${KS().map(editor).join('')}
+<details class="add"><summary><b>＋ 新增關卡</b>（點開）</summary><p>名稱（繁體）<input id="nt" oninput="if(!$('#ns').dataset.m)$('#ns').value=simp(this.value)"> 簡體 <input id="ns" oninput="this.dataset.m=1"> English（選填）<input id="ne"></p>
+<p>圖示 <input id="ni" value="⭐" style="width:60px"> ${em}</p>
+<p>計時分鐘（0＝不計時）<input id="nmin" type="number" value="0" min="0" max="240"> 　誰 <select id="nk"><option value="all">${DB.only?'這台':'兩個都有'}</option>${KS().map(k=>`<option value="${k.id}">${k.n}</option>`).join('')}</select> 　<select id="nsc"><option value="always">每天</option><option value="today">只有今天</option></select></p>
+<p>英文句子（選填）：做完後寫「I ＿＿」，過去式 <input id="nep" placeholder="played soccer"> 　未來式原形 <input id="neb" placeholder="play soccer"> <button onclick="addStep()">新增</button></p></details></div>`}
+function tabRec(){
+  return `<p class="nop"><button onclick="print()">🖨 列印記錄表</button><button onclick="printEn()">🖨 列印英文句子</button><button onclick="shareWeek()">📤 分享英文句子（傳到手機）</button>${DB.hook?`<button onclick="if(weekText()){wecom(weekText());alert('已傳到企業微信')}else alert('還沒有句子')">📨 傳到企業微信</button>`:''}</p>
+${KS().map(sentSheet).join('')}
+${KS().map(histTable).join('')}
+<p class="nop hint">✓ 準時　✗ 晚於當時的目標時間；括號是實際花的分鐘。</p>`}
+function tabSet(){
+  return `<div class="rw nop"><b>🌐 孩子畫面語言</b><p>${[['s','简体'],['t','繁體'],['e','English']].map(a=>`<button class="${lg()==a[0]?'on':''}" onclick="setLang('${a[0]}')">${a[1]}</button>`).join('')}</p></div>`+soundBox()+device()+hookBox()+dangerBox()}
 function parent(){
   try{const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)){a.onchange=null;a.oninput=null}}catch(e){}
   if(!unlocked){gate();return}
-  const em=['🎨','📚','⚽','🧹','🎻','🏊','💃','✂️','🎮','📝'].map(e=>`<button onclick="$('#ni').value='${e}'">${e}</button>`).join('');
-  let h=`<div class="pv"><h1>家長頁</h1><p class="nop"><button onclick="location.hash=''">回孩子畫面</button><button onclick="print()">列印本週</button></p>
-<p class="nop">孩子畫面語言：${[['s','简体'],['t','繁體'],['e','English']].map(a=>`<button class="${lg()==a[0]?'on':''}" onclick="setLang('${a[0]}')">${a[1]}</button>`).join('')}</p>
-<p class="nop">${KS().map(k=>`<button onclick="undo('${k.id}')">${k.n} 退回上一關</button>`).join('')}</p>
-${rewards()}
-<div class="nop"><p>修改範圍：<button class="${mode=='base'?'on':''}" onclick="setMode('base')">平常設定（每天）</button><button class="${mode=='today'?'on':''}" onclick="setMode('today')">只改今天</button></p>
-<p><small>排序、新增、刪除都是長期的；時間數字依上面的範圍。★ 表示今天有臨時調整。排序只影響圈圈上的位置（順時針）。</small></p>${KS().map(editor).join('')}
-<div class="add"><b>＋ 新增關卡</b><p>名稱（繁體）<input id="nt" oninput="if(!$('#ns').dataset.m)$('#ns').value=simp(this.value)"> 簡體 <input id="ns" oninput="this.dataset.m=1"> English（選填）<input id="ne"></p>
-<p>圖示 <input id="ni" value="⭐" style="width:60px"> ${em}</p>
-<p>計時分鐘（0＝不計時）<input id="nmin" type="number" value="0" min="0" max="240"> 　誰 <select id="nk"><option value="all">${DB.only?'這台':'兩個都有'}</option>${KS().map(k=>`<option value="${k.id}">${k.n}</option>`).join('')}</select> 　<select id="nsc"><option value="always">每天</option><option value="today">只有今天</option></select></p>
-<p>英文句子（選填）：做完後寫「I ＿＿」，過去式 <input id="nep" placeholder="played soccer"> 　未來式原形 <input id="neb" placeholder="play soccer"> <button onclick="addStep()">新增</button></p></div></div>
-<p class="nop"><button onclick="shareWeek()">📤 分享本週英文句子（傳到手機）</button>${DB.hook?`<button onclick="if(weekText()){wecom(weekText());alert('已傳到企業微信')}else alert('還沒有句子')">📨 傳到企業微信</button>`:''}<button onclick="printEn()">🖨 列印英文句子</button></p>
-${KS().map(sentSheet).join('')}
-${KS().map(histTable).join('')}
-<p class="nop" style="margin-top:16px"><small>✓ 準時　✗ 晚於當時的目標時間；括號是實際花的分鐘。</small></p><p class="nop"><button onclick="if(confirm('清除今天的記錄？')){delete DB.days[td()];save();parent()}">清除今天記錄（測試用）</button></p>
-<p class="nop">刪除某一天的記錄：<select id="dd">${Object.keys(DB.days).sort().reverse().map(d=>`<option value="${d}">${d}</option>`).join('')}</select><button onclick="delDay()">刪除這天</button></p>
-<p class="nop"><button onclick="resetAll()">清除所有記錄</button> <small>星星、造型天數、家庭進度、兌換紀錄、英文句子全部歸零；設定、密碼、兌換項目會保留。</small></p></div>`;
+  const T=[['steps','📋 關卡'],['stars','⭐ 星星'],['rec','📝 記錄'],['set','⚙ 設定']];
+  let h=`<div class="pv"><div class="nop ptop"><h1>家長頁</h1><button onclick="location.hash=''">← 回孩子畫面</button></div>
+<div class="tabs nop">${T.map(t=>`<button class="${ptab==t[0]?'on':''}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join('')}</div>`;
+  h+=ptab=='steps'?tabSteps():ptab=='stars'?starBox():ptab=='rec'?tabRec():tabSet();
+  h+='</div>';
   $('#app').innerHTML=h}
 const route=()=>{if(location.hash=='#parent')parent();else{unlocked=false;if(!$('#app .kids'))shell();render()}};
 window.onhashchange=route;
