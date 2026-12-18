@@ -39,6 +39,8 @@ button{font-family:inherit}
 .dt .lk{position:absolute;right:-6px;bottom:-6px;font-size:.55em;font-style:normal}
 .dt .bd{position:absolute;right:-5px;top:-7px;font-size:.5em;font-style:normal;font-weight:900;background:#ffd166;color:#1b1f4b;border-radius:50%;width:1.3em;height:1.3em;line-height:1.3em;text-align:center}
 .fg{position:absolute;width:calc(var(--rs)*.115);height:calc(var(--rs)*.18);transform:translate(-50%,-50%);color:var(--c);transition:left .9s ease,top .9s ease;animation:bob 2.2s ease-in-out infinite;z-index:3}
+.fg{touch-action:none;cursor:grab}.fg.drag{z-index:6;cursor:grabbing;transform:translate(-50%,-50%) scale(1.25)}
+.dt.near{transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 0 4px #fff}
 .fg svg,.fgb svg{width:100%;height:100%;display:block}
 .fg.hurry{animation:run .45s ease-in-out infinite}
 .fg.late{animation:none;transform:translate(-50%,-50%) rotate(8deg);opacity:.9}
@@ -54,6 +56,9 @@ button{font-family:inherit}
 .bub{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);text-decoration:none;white-space:nowrap;background:#fff;color:#1b1f4b;font:700 13px system-ui,sans-serif;padding:3px 9px;border-radius:10px;margin-bottom:2px;pointer-events:none}
 .sn{position:absolute;font-size:calc(var(--rs)*.06);transform:translate(-50%,-50%)}
 .ct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:calc(var(--rs)*.14);line-height:1;pointer-events:none}
+.mw{display:inline-block;animation:mbob 1.8s ease-in-out infinite}
+@keyframes mbob{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-7%) scaleY(1.06)}}
+.mb{position:absolute;left:50%;top:138%;transform:translateX(-50%);white-space:nowrap;text-decoration:none;background:#fff;color:#1b1f4b;font:800 clamp(12px,calc(var(--rs)*.05),22px)/1 system-ui,"PingFang TC",sans-serif;padding:4px 9px;border-radius:10px}
 .mon{display:inline-block;transform:scale(var(--ms,1));transition:transform 3s ease}
 .mon.hot{animation:shake .4s ease-in-out infinite}
 @keyframes shake{25%{transform:scale(var(--ms,1)) rotate(-8deg)}75%{transform:scale(var(--ms,1)) rotate(8deg)}}
@@ -136,9 +141,9 @@ s.cf{position:absolute;top:-24px;text-decoration:none;font-size:22px;animation:f
 const K=[{id:'h',n:'澔澔',en:'Howard',c:'#ffd166',hw:60},{id:'r',n:'彥霆',en:'Ryan',gl:1,c:'#7ee0d0',hw:130}];
 const LI={s:0,t:1,e:2};
 const U={
-s:{tap:'按一下',holdN:n=>`按住${n}秒`,pick:'点一个亮点，选下一关',gate:(s,t,r)=>`${s} 最晚 ${t} 开始 · 还有 ${r} 分钟`,gateL:s=>`⚠ 该开始${s}了`,run:(t,r)=>`目标 ${t} · 还有 ${r} 分钟`,over:r=>`⚠ 超过 ${r} 分钟`,bedc:(t,r)=>`睡觉时间 ${t} · 还有 ${r} 分钟`,bedl:r=>`⚠ 睡觉时间过了 ${r} 分钟`,lock:'🔒 先完成其他关卡，才能睡觉',stay:n=>`先完成「${n}」`,bed:t=>`晚安时间 ${t}`,fast:n=>`你好快！早了${n}分钟 ⚡`,zzz:'Zzz… 慢慢追上来',go:'加油！快到了',trophy:'🏆 今天过关！',wait:'刚按过，等一下再按',par:'家长',win:'💥 打倒怪兽！',ok:'👍 完成了！',miss:'怪兽跑掉了，下一关加油',sent:'⚔ 命中！⭐ +1',atk:'⚔ 最后一击！完成这句英文',send:'送出 ⚔',skip:'先跳过',hint:'💡 提示',diary:'今天的英文日记',read:'🔊 念给我听',share:'📤 传给爸妈',fam:'家庭目标',famDone:'家庭奖励达成',unl:n=>`🎉 新造型：${n}`,cos:['帽子','披风','皇冠'],snd:'🔇 点一下开启声音'},
-t:{tap:'按一下',holdN:n=>`按住${n}秒`,pick:'點一個亮點，選下一關',gate:(s,t,r)=>`${s} 最晚 ${t} 開始 · 還有 ${r} 分鐘`,gateL:s=>`⚠ 該開始${s}了`,run:(t,r)=>`目標 ${t} · 還有 ${r} 分鐘`,over:r=>`⚠ 超過 ${r} 分鐘`,bedc:(t,r)=>`睡覺時間 ${t} · 還有 ${r} 分鐘`,bedl:r=>`⚠ 睡覺時間過了 ${r} 分鐘`,lock:'🔒 先完成其他關卡，才能睡覺',stay:n=>`先完成「${n}」`,bed:t=>`晚安時間 ${t}`,fast:n=>`你好快！早了${n}分鐘 ⚡`,zzz:'Zzz… 慢慢追上來',go:'加油！快到了',trophy:'🏆 今天過關！',wait:'剛按過，等一下再按',par:'家長',win:'💥 打倒怪獸！',ok:'👍 完成了！',miss:'怪獸跑掉了，下一關加油',sent:'⚔ 命中！⭐ +1',atk:'⚔ 最後一擊！完成這句英文',send:'送出 ⚔',skip:'先跳過',hint:'💡 提示',diary:'今天的英文日記',read:'🔊 念給我聽',share:'📤 傳給爸媽',fam:'家庭目標',famDone:'家庭獎勵達成',unl:n=>`🎉 新造型：${n}`,cos:['帽子','披風','皇冠'],snd:'🔇 點一下開啟聲音'},
-e:{tap:'Tap',holdN:n=>`Hold ${n} sec`,pick:'Tap a glowing dot to choose',gate:(s,t,r)=>`Start ${s} by ${t} · ${r} min left`,gateL:s=>`⚠ Time to start ${s}`,run:(t,r)=>`Goal ${t} · ${r} min left`,over:r=>`⚠ ${r} min over`,bedc:(t,r)=>`Bedtime ${t} · ${r} min left`,bedl:r=>`⚠ ${r} min past bedtime`,lock:'🔒 Finish the others first',stay:n=>`Finish "${n}" first`,bed:t=>`Bedtime ${t}`,fast:n=>`So fast! ${n} min early ⚡`,zzz:'Zzz… catching up',go:'Hurry! Almost there',trophy:'🏆 You made it!',wait:'Just pressed, wait a moment',par:'Parent',win:'💥 Monster defeated!',ok:'👍 Done!',miss:'The monster ran away. Next one!',sent:'⚔ Hit! ⭐ +1',atk:'⚔ Final blow! Finish the sentence',send:'Send ⚔',skip:'Skip',hint:'💡 Hint',diary:"Today's English diary",read:'🔊 Read it to me',share:'📤 Send to Mom/Dad',fam:'Family goal',famDone:'Family reward unlocked',unl:n=>`🎉 New look: ${n}`,cos:['Cap','Cape','Crown'],snd:'🔇 Tap to turn on sound'}};
+s:{tap:'按一下',holdN:n=>`按住${n}秒`,pick:'点一个亮点，选下一关',gate:(s,t,r)=>`${s} 最晚 ${t} 开始 · 还有 ${r} 分钟`,gateL:s=>`⚠ 该开始${s}了`,run:(t,r)=>`目标 ${t} · 还有 ${r} 分钟`,over:r=>`⚠ 超过 ${r} 分钟`,bedc:(t,r)=>`睡觉时间 ${t} · 还有 ${r} 分钟`,bedl:r=>`⚠ 睡觉时间过了 ${r} 分钟`,lock:'🔒 先完成其他关卡，才能睡觉',stay:n=>`先完成「${n}」`,bed:t=>`晚安时间 ${t}`,fast:n=>`你好快！早了${n}分钟 ⚡`,zzz:'Zzz… 慢慢追上来',go:'加油！快到了',trophy:'🏆 今天过关！',wait:'刚按过，等一下再按',par:'家长',win:'💥 打倒怪兽！',ok:'👍 完成了！',miss:'怪兽跑掉了，下一关加油',sent:'⚔ 命中！⭐ +1',hit:'打倒我！',atk:'⚔ 最后一击！完成这句英文',send:'送出 ⚔',skip:'先跳过',hint:'💡 提示',diary:'今天的英文日记',read:'🔊 念给我听',share:'📤 传给爸妈',fam:'家庭目标',famDone:'家庭奖励达成',unl:n=>`🎉 新造型：${n}`,cos:['帽子','披风','皇冠'],snd:'🔇 点一下开启声音'},
+t:{tap:'按一下',holdN:n=>`按住${n}秒`,pick:'點一個亮點，選下一關',gate:(s,t,r)=>`${s} 最晚 ${t} 開始 · 還有 ${r} 分鐘`,gateL:s=>`⚠ 該開始${s}了`,run:(t,r)=>`目標 ${t} · 還有 ${r} 分鐘`,over:r=>`⚠ 超過 ${r} 分鐘`,bedc:(t,r)=>`睡覺時間 ${t} · 還有 ${r} 分鐘`,bedl:r=>`⚠ 睡覺時間過了 ${r} 分鐘`,lock:'🔒 先完成其他關卡，才能睡覺',stay:n=>`先完成「${n}」`,bed:t=>`晚安時間 ${t}`,fast:n=>`你好快！早了${n}分鐘 ⚡`,zzz:'Zzz… 慢慢追上來',go:'加油！快到了',trophy:'🏆 今天過關！',wait:'剛按過，等一下再按',par:'家長',win:'💥 打倒怪獸！',ok:'👍 完成了！',miss:'怪獸跑掉了，下一關加油',sent:'⚔ 命中！⭐ +1',hit:'打倒我！',atk:'⚔ 最後一擊！完成這句英文',send:'送出 ⚔',skip:'先跳過',hint:'💡 提示',diary:'今天的英文日記',read:'🔊 念給我聽',share:'📤 傳給爸媽',fam:'家庭目標',famDone:'家庭獎勵達成',unl:n=>`🎉 新造型：${n}`,cos:['帽子','披風','皇冠'],snd:'🔇 點一下開啟聲音'},
+e:{tap:'Tap',holdN:n=>`Hold ${n} sec`,pick:'Tap a glowing dot to choose',gate:(s,t,r)=>`Start ${s} by ${t} · ${r} min left`,gateL:s=>`⚠ Time to start ${s}`,run:(t,r)=>`Goal ${t} · ${r} min left`,over:r=>`⚠ ${r} min over`,bedc:(t,r)=>`Bedtime ${t} · ${r} min left`,bedl:r=>`⚠ ${r} min past bedtime`,lock:'🔒 Finish the others first',stay:n=>`Finish "${n}" first`,bed:t=>`Bedtime ${t}`,fast:n=>`So fast! ${n} min early ⚡`,zzz:'Zzz… catching up',go:'Hurry! Almost there',trophy:'🏆 You made it!',wait:'Just pressed, wait a moment',par:'Parent',win:'💥 Monster defeated!',ok:'👍 Done!',miss:'The monster ran away. Next one!',sent:'⚔ Hit! ⭐ +1',hit:'Beat me!',atk:'⚔ Final blow! Finish the sentence',send:'Send ⚔',skip:'Skip',hint:'💡 Hint',diary:"Today's English diary",read:'🔊 Read it to me',share:'📤 Send to Mom/Dad',fam:'Family goal',famDone:'Family reward unlocked',unl:n=>`🎉 New look: ${n}`,cos:['Cap','Cape','Crown'],snd:'🔇 Tap to turn on sound'}};
 const V={
 s:{half:(n,s)=>`${n}，${s}过一半了，加油！`,m10:(n,s)=>`${n}，还有十分钟，${s}加油！`,m5:n=>`${n}，只剩五分钟，冲刺！`,m0:n=>`${n}，时间到了，快完成它！`,late:n=>`${n}，慢慢追上来，你可以的！`,win:n=>`${n}，打倒怪兽，太棒了！`,start:n=>`${n}，闯关开始！`,gs10:(n,s)=>`${n}，十分钟后要开始${s}了`,gs0:(n,s)=>`${n}，该开始${s}了，快去！`,bed10:n=>`${n}，十分钟后要睡觉了`,bed0:n=>`${n}，睡觉时间到了，晚安`},
 t:{half:(n,s)=>`${n}，${s}過一半了，加油！`,m10:(n,s)=>`${n}，還有十分鐘，${s}加油！`,m5:n=>`${n}，只剩五分鐘，衝刺！`,m0:n=>`${n}，時間到了，快完成它！`,late:n=>`${n}，慢慢追上來，你可以的！`,win:n=>`${n}，打倒怪獸，太棒了！`,start:n=>`${n}，闖關開始！`,gs10:(n,s)=>`${n}，十分鐘後要開始${s}了`,gs0:(n,s)=>`${n}，該開始${s}了，快去！`,bed10:n=>`${n}，十分鐘後要睡覺了`,bed0:n=>`${n}，睡覺時間到了，晚安`},
@@ -219,7 +224,7 @@ const fig=(k,lv)=>`<svg width="40" height="62" viewBox="0 -6 40 62" fill="none" 
 const nmx=(a,i)=>esc(a[i]||a[1]||'');
 const mf=t=>mm(t)+new Date(t).getSeconds()/60;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const prevP={},fx={},ENV={},HINT={};let holding=0,tmr,audioOK=false;
+const prevP={},fx={},ENV={},HINT={};let holding=0,tmr,audioOK=false,dg=null;
 function famHtml(){if(DB.only)return'';const u=U[lg()],f=DB.fam,p=famProg().length,g=f.goal;
   return p>=g?`<div class="fam ok">🎉 ${u.famDone}：${esc(f.name)}</div>`:`<div class="fam">👨‍👩‍👦 ${u.fam}：${esc(f.name)}　${'●'.repeat(p)}${'○'.repeat(g-p)}</div>`}
 // ===== 目前關卡 / 計時 =====
@@ -289,7 +294,7 @@ function kid(k){
   else if(x){const i=L.indexOf(x),p=pos(i,N,22);px=+p[0].toFixed(2);py=+p[1].toFixed(2);
     title=x.ic+' '+nmx(x.nm,gi);sb=nmx(x.sb,gi);btn=x;
     let ms=1,hot=false;if(info.t=='run'){ms=info.rem<0?1.5:+(.7+(1-info.frac)*.8).toFixed(2);hot=info.hot}
-    mon=`<div class="ct"><span class="mon${hot?' hot':''}" style="--ms:${ms}">${MON[i%MON.length]}</span></div>`;
+    mon=`<div class="ct"><span class="mw"><span class="mon${hot?' hot':''}" style="--ms:${ms}">${MON[i%MON.length]}</span></span><u class="mb">${u.hit}</u></div>`;
     const q=r.f[x.id];if(q)nx='🗣 '+esc(q)}
   else{title='👆 '+u.pick;const pl=a.P.filter(s=>EN[s.id]&&EN[s.id].pp);if(pl.length){const s=pl[Math.floor(Date.now()/15000)%pl.length];nx=esc(`I haven't ${EN[s.id].pp} yet.`)}}
   const dots=L.map((s,i)=>{const p=pos(i,N,39),f=fin(r,s),lock=s.id=='bed'&&!a.unl&&!f,c=x&&x.id==s.id;
@@ -332,7 +337,7 @@ function tabsHtml(){if(DB.only||!phone())return'';const g=lg();return K.map(k=>`
 function shell(){const one=!!DB.only;
   $('#app').innerHTML=(one?'':'<div id="fam"></div>')+'<div id="tabs"></div>'+`<div class="kids${KV().length==1?' one':''}"></div><a class="pl" href="#parent">${U[lg()].par}</a>`+(audioOK||DB.snd===false?'':`<a class="snd" id="snd">${U[lg()].snd}</a>`)}
 function render(){
-  if(holding)return;
+  if(holding||dg)return;
   if(!$('#app .kids'))shell();
   const f=$('#fam');if(f)f.innerHTML=famHtml();
   const tb=$('#tabs');if(tb)tb.innerHTML=tabsHtml();
@@ -401,6 +406,23 @@ document.addEventListener('pointerdown',e=>{
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{
   if(!holding)return;holding=0;clearTimeout(tmr);
   document.querySelectorAll('.bt.h').forEach(b=>b.classList.remove('h'));document.querySelectorAll('.p.hold').forEach(q=>q.classList.remove('hold'))}));
+// ===== 拖火柴人到某一關 =====
+document.addEventListener('pointerdown',e=>{const f=e.target.closest&&e.target.closest('.fg');if(!f)return;
+  const p=f.closest('.p'),k=p&&kk(p.dataset.k);if(!k)return;const r=rec(k);if(!r.t.home||r.pe||r.t.bed)return;
+  const rg=f.closest('.rg');dg={k:k,f:f,rg:rg,id:e.pointerId,x:0,y:0,o:[f.dataset.x,f.dataset.y]};
+  try{f.setPointerCapture(e.pointerId)}catch(x){}
+  f.style.transition='none';f.style.animation='none';f.classList.add('drag');e.preventDefault()});
+function dragDot(e){if(!dg)return null;let best=null,bd=1e9;
+  dg.rg.querySelectorAll('.dt:not(:disabled)').forEach(d=>{const q=d.getBoundingClientRect(),dx=e.clientX-(q.left+q.width/2),dy=e.clientY-(q.top+q.height/2),dist=Math.sqrt(dx*dx+dy*dy);if(dist<q.width*.8&&dist<bd){bd=dist;best=d}});return best}
+document.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;
+  const b=dg.rg.getBoundingClientRect();dg.x=Math.min(98,Math.max(2,(e.clientX-b.left)/b.width*100));dg.y=Math.min(98,Math.max(2,(e.clientY-b.top)/b.height*100));
+  dg.f.style.left=dg.x+'%';dg.f.style.top=dg.y+'%';
+  const n=dragDot(e);dg.rg.querySelectorAll('.dt.near').forEach(d=>{if(d!==n)d.classList.remove('near')});if(n)n.classList.add('near')});
+function dragEnd(e,cancel){if(!dg||e.pointerId!==dg.id)return;const d=dg,n=cancel?null:dragDot(e);dg=null;
+  if(n){prevP[d.k.id]=[String(+d.x.toFixed(2)),String(+d.y.toFixed(2))];pick(d.k.id,n.dataset.s)}
+  render()}
+document.addEventListener('pointerup',e=>dragEnd(e,false));
+document.addEventListener('pointercancel',e=>dragEnd(e,true));
 function act(a){const t=a.dataset.a,host=a.closest('[data-k]'),k=host&&kk(host.dataset.k);if(!k)return;
   if(t=='read')say(paragraph(k).join(' '),'en-US');
   else if(t=='share')shareText(k.en+' '+td()+'\n'+paragraph(k).join('\n'),k.en+' English diary');
