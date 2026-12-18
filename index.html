@@ -96,6 +96,11 @@ s.cf{position:absolute;top:-24px;text-decoration:none;font-size:22px;animation:f
 .ch{display:flex;flex-wrap:wrap;gap:8px}.ch[hidden]{display:none}
 .ch button{font:700 clamp(17px,2.8vh,26px) system-ui,sans-serif;padding:10px 16px;border-radius:14px;border:2px solid var(--c);background:#323876;color:var(--ink)}
 .ch button.on{background:var(--c);color:#1b1f4b}
+.sl{display:inline-block;min-width:3em;padding:0 6px;border-bottom:4px solid #6d73b8;text-align:center;line-height:1.3}
+.sl.nx2{border-color:#fff}.sl.f{color:var(--c);border-color:transparent}
+.tl button.used{opacity:.15;pointer-events:none}
+.tl button.bad{animation:shk .45s;background:#8a3a4a;border-color:#ff6b6b}
+@keyframes shk{20%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
 .eb{display:flex;gap:10px;margin-top:auto;align-items:center}
 .eb .sd{flex:1;height:clamp(54px,8vh,80px);border:0;border-radius:16px;background:var(--c);color:#1b1f4b;font-weight:800;font-size:clamp(18px,3vh,28px)}
 .eb .sd[disabled]{opacity:.35}
@@ -128,12 +133,12 @@ s.cf{position:absolute;top:-24px;text-decoration:none;font-size:22px;animation:f
 </style></head><body>
 <div id="app"></div><div id="ts"></div>
 <script>
-const K=[{id:'h',n:'澔澔',en:'Howard',c:'#ffd166',hw:130},{id:'r',n:'彥霆',en:'Ryan',gl:1,c:'#7ee0d0',hw:60}];
+const K=[{id:'h',n:'澔澔',en:'Howard',c:'#ffd166',hw:60},{id:'r',n:'彥霆',en:'Ryan',gl:1,c:'#7ee0d0',hw:130}];
 const LI={s:0,t:1,e:2};
 const U={
-s:{tap:'按一下',holdN:n=>`按住${n}秒`,pick:'点一个亮点，选下一关',gate:(s,t,r)=>`${s} 最晚 ${t} 开始 · 还有 ${r} 分钟`,gateL:s=>`⚠ 该开始${s}了`,run:(t,r)=>`目标 ${t} · 还有 ${r} 分钟`,over:r=>`⚠ 超过 ${r} 分钟`,bedc:(t,r)=>`睡觉时间 ${t} · 还有 ${r} 分钟`,bedl:r=>`⚠ 睡觉时间过了 ${r} 分钟`,lock:'🔒 先完成其他关卡，才能睡觉',stay:n=>`先完成「${n}」`,bed:t=>`晚安时间 ${t}`,fast:n=>`你好快！早了${n}分钟 ⚡`,zzz:'Zzz… 慢慢追上来',go:'加油！快到了',trophy:'🏆 今天过关！',wait:'刚按过，等一下再按',par:'家长',win:'💥 打倒怪兽！',ok:'👍 完成了！',miss:'怪兽跑掉了，下一关加油',sent:'⚔ 命中！⭐ +1',atk:'⚔ 最后一击！写一句英文',send:'送出 ⚔',skip:'先跳过',hint:'💡 提示',diary:'今天的英文日记',read:'🔊 念给我听',share:'📤 传给爸妈',fam:'家庭目标',famDone:'家庭奖励达成',unl:n=>`🎉 新造型：${n}`,cos:['帽子','披风','皇冠'],snd:'🔇 点一下开启声音'},
-t:{tap:'按一下',holdN:n=>`按住${n}秒`,pick:'點一個亮點，選下一關',gate:(s,t,r)=>`${s} 最晚 ${t} 開始 · 還有 ${r} 分鐘`,gateL:s=>`⚠ 該開始${s}了`,run:(t,r)=>`目標 ${t} · 還有 ${r} 分鐘`,over:r=>`⚠ 超過 ${r} 分鐘`,bedc:(t,r)=>`睡覺時間 ${t} · 還有 ${r} 分鐘`,bedl:r=>`⚠ 睡覺時間過了 ${r} 分鐘`,lock:'🔒 先完成其他關卡，才能睡覺',stay:n=>`先完成「${n}」`,bed:t=>`晚安時間 ${t}`,fast:n=>`你好快！早了${n}分鐘 ⚡`,zzz:'Zzz… 慢慢追上來',go:'加油！快到了',trophy:'🏆 今天過關！',wait:'剛按過，等一下再按',par:'家長',win:'💥 打倒怪獸！',ok:'👍 完成了！',miss:'怪獸跑掉了，下一關加油',sent:'⚔ 命中！⭐ +1',atk:'⚔ 最後一擊！寫一句英文',send:'送出 ⚔',skip:'先跳過',hint:'💡 提示',diary:'今天的英文日記',read:'🔊 念給我聽',share:'📤 傳給爸媽',fam:'家庭目標',famDone:'家庭獎勵達成',unl:n=>`🎉 新造型：${n}`,cos:['帽子','披風','皇冠'],snd:'🔇 點一下開啟聲音'},
-e:{tap:'Tap',holdN:n=>`Hold ${n} sec`,pick:'Tap a glowing dot to choose',gate:(s,t,r)=>`Start ${s} by ${t} · ${r} min left`,gateL:s=>`⚠ Time to start ${s}`,run:(t,r)=>`Goal ${t} · ${r} min left`,over:r=>`⚠ ${r} min over`,bedc:(t,r)=>`Bedtime ${t} · ${r} min left`,bedl:r=>`⚠ ${r} min past bedtime`,lock:'🔒 Finish the others first',stay:n=>`Finish "${n}" first`,bed:t=>`Bedtime ${t}`,fast:n=>`So fast! ${n} min early ⚡`,zzz:'Zzz… catching up',go:'Hurry! Almost there',trophy:'🏆 You made it!',wait:'Just pressed, wait a moment',par:'Parent',win:'💥 Monster defeated!',ok:'👍 Done!',miss:'The monster ran away. Next one!',sent:'⚔ Hit! ⭐ +1',atk:'⚔ Final blow! Write one sentence',send:'Send ⚔',skip:'Skip',hint:'💡 Hint',diary:"Today's English diary",read:'🔊 Read it to me',share:'📤 Send to Mom/Dad',fam:'Family goal',famDone:'Family reward unlocked',unl:n=>`🎉 New look: ${n}`,cos:['Cap','Cape','Crown'],snd:'🔇 Tap to turn on sound'}};
+s:{tap:'按一下',holdN:n=>`按住${n}秒`,pick:'点一个亮点，选下一关',gate:(s,t,r)=>`${s} 最晚 ${t} 开始 · 还有 ${r} 分钟`,gateL:s=>`⚠ 该开始${s}了`,run:(t,r)=>`目标 ${t} · 还有 ${r} 分钟`,over:r=>`⚠ 超过 ${r} 分钟`,bedc:(t,r)=>`睡觉时间 ${t} · 还有 ${r} 分钟`,bedl:r=>`⚠ 睡觉时间过了 ${r} 分钟`,lock:'🔒 先完成其他关卡，才能睡觉',stay:n=>`先完成「${n}」`,bed:t=>`晚安时间 ${t}`,fast:n=>`你好快！早了${n}分钟 ⚡`,zzz:'Zzz… 慢慢追上来',go:'加油！快到了',trophy:'🏆 今天过关！',wait:'刚按过，等一下再按',par:'家长',win:'💥 打倒怪兽！',ok:'👍 完成了！',miss:'怪兽跑掉了，下一关加油',sent:'⚔ 命中！⭐ +1',atk:'⚔ 最后一击！完成这句英文',send:'送出 ⚔',skip:'先跳过',hint:'💡 提示',diary:'今天的英文日记',read:'🔊 念给我听',share:'📤 传给爸妈',fam:'家庭目标',famDone:'家庭奖励达成',unl:n=>`🎉 新造型：${n}`,cos:['帽子','披风','皇冠'],snd:'🔇 点一下开启声音'},
+t:{tap:'按一下',holdN:n=>`按住${n}秒`,pick:'點一個亮點，選下一關',gate:(s,t,r)=>`${s} 最晚 ${t} 開始 · 還有 ${r} 分鐘`,gateL:s=>`⚠ 該開始${s}了`,run:(t,r)=>`目標 ${t} · 還有 ${r} 分鐘`,over:r=>`⚠ 超過 ${r} 分鐘`,bedc:(t,r)=>`睡覺時間 ${t} · 還有 ${r} 分鐘`,bedl:r=>`⚠ 睡覺時間過了 ${r} 分鐘`,lock:'🔒 先完成其他關卡，才能睡覺',stay:n=>`先完成「${n}」`,bed:t=>`晚安時間 ${t}`,fast:n=>`你好快！早了${n}分鐘 ⚡`,zzz:'Zzz… 慢慢追上來',go:'加油！快到了',trophy:'🏆 今天過關！',wait:'剛按過，等一下再按',par:'家長',win:'💥 打倒怪獸！',ok:'👍 完成了！',miss:'怪獸跑掉了，下一關加油',sent:'⚔ 命中！⭐ +1',atk:'⚔ 最後一擊！完成這句英文',send:'送出 ⚔',skip:'先跳過',hint:'💡 提示',diary:'今天的英文日記',read:'🔊 念給我聽',share:'📤 傳給爸媽',fam:'家庭目標',famDone:'家庭獎勵達成',unl:n=>`🎉 新造型：${n}`,cos:['帽子','披風','皇冠'],snd:'🔇 點一下開啟聲音'},
+e:{tap:'Tap',holdN:n=>`Hold ${n} sec`,pick:'Tap a glowing dot to choose',gate:(s,t,r)=>`Start ${s} by ${t} · ${r} min left`,gateL:s=>`⚠ Time to start ${s}`,run:(t,r)=>`Goal ${t} · ${r} min left`,over:r=>`⚠ ${r} min over`,bedc:(t,r)=>`Bedtime ${t} · ${r} min left`,bedl:r=>`⚠ ${r} min past bedtime`,lock:'🔒 Finish the others first',stay:n=>`Finish "${n}" first`,bed:t=>`Bedtime ${t}`,fast:n=>`So fast! ${n} min early ⚡`,zzz:'Zzz… catching up',go:'Hurry! Almost there',trophy:'🏆 You made it!',wait:'Just pressed, wait a moment',par:'Parent',win:'💥 Monster defeated!',ok:'👍 Done!',miss:'The monster ran away. Next one!',sent:'⚔ Hit! ⭐ +1',atk:'⚔ Final blow! Finish the sentence',send:'Send ⚔',skip:'Skip',hint:'💡 Hint',diary:"Today's English diary",read:'🔊 Read it to me',share:'📤 Send to Mom/Dad',fam:'Family goal',famDone:'Family reward unlocked',unl:n=>`🎉 New look: ${n}`,cos:['Cap','Cape','Crown'],snd:'🔇 Tap to turn on sound'}};
 const V={
 s:{half:(n,s)=>`${n}，${s}过一半了，加油！`,m10:(n,s)=>`${n}，还有十分钟，${s}加油！`,m5:n=>`${n}，只剩五分钟，冲刺！`,m0:n=>`${n}，时间到了，快完成它！`,late:n=>`${n}，慢慢追上来，你可以的！`,win:n=>`${n}，打倒怪兽，太棒了！`,start:n=>`${n}，闯关开始！`,gs10:(n,s)=>`${n}，十分钟后要开始${s}了`,gs0:(n,s)=>`${n}，该开始${s}了，快去！`,bed10:n=>`${n}，十分钟后要睡觉了`,bed0:n=>`${n}，睡觉时间到了，晚安`},
 t:{half:(n,s)=>`${n}，${s}過一半了，加油！`,m10:(n,s)=>`${n}，還有十分鐘，${s}加油！`,m5:n=>`${n}，只剩五分鐘，衝刺！`,m0:n=>`${n}，時間到了，快完成它！`,late:n=>`${n}，慢慢追上來，你可以的！`,win:n=>`${n}，打倒怪獸，太棒了！`,start:n=>`${n}，闖關開始！`,gs10:(n,s)=>`${n}，十分鐘後要開始${s}了`,gs0:(n,s)=>`${n}，該開始${s}了，快去！`,bed10:n=>`${n}，十分鐘後要睡覺了`,bed0:n=>`${n}，睡覺時間到了，晚安`},
@@ -152,14 +157,14 @@ const BI=[
 {id:'rea',ic:'📖',nm:['阅读 bonus','閱讀 bonus','Reading bonus'],sb:['有时间就读书（加分）','有時間就讀書（加分）','Read if you have time (bonus)'],bt:['读完了','讀完了','Done reading'],opt:1}];
 // 英文句型：b=原形（未來式用） p=過去式 pp=過去分詞（I haven't … yet） ch=選項
 const EN={
-bth:{b:'take a bath',p:'took a bath',pp:'taken a bath',ch:['took a bath','took a shower']},
-pet:{b:'check my pets',p:'checked my pets',pp:'checked my pets',ch:['checked my pets','fed my hamster','gave my pets water',"cleaned my crab's home"]},
-pia:{b:'play the piano',p:'played the piano',pp:'played the piano',ch:['played the piano','practiced the piano']},
-hw:{b:'do my homework',p:'did my homework',pp:'done my homework',ch:['did my homework','finished my homework']},
-tid:{b:'tidy my desk and pack my bag',p:'tidied my desk and packed my bag',pp:'tidied my desk',ch:['tidied my desk','packed my bag','tidied my desk and packed my bag']},
-bru:{b:'brush my teeth',p:'brushed my teeth',pp:'brushed my teeth',ch:['brushed my teeth']},
-rea:{b:'read a book',p:'read a book',pp:'read a book',ch:['read a book','read a story']},
-bed:{b:'put on lotion and go to bed',p:'put on lotion and went to bed',pp:'put on lotion',ch:['put on lotion and went to bed','used my eye drops and went to bed','put on lotion, used my eye drops and went to bed']}};
+bth:{w:'took a bath',d:['take','eat'],b:'take a bath',p:'took a bath',pp:'taken a bath',ch:['took a bath','took a shower']},
+pet:{w:'checked my pets',d:['check','pet'],b:'check my pets',p:'checked my pets',pp:'checked my pets',ch:['checked my pets','fed my hamster','gave my pets water',"cleaned my crab's home"]},
+pia:{w:'played the piano',d:['play','drum'],b:'play the piano',p:'played the piano',pp:'played the piano',ch:['played the piano','practiced the piano']},
+hw:{w:'did my homework',d:['do','book'],b:'do my homework',p:'did my homework',pp:'done my homework',ch:['did my homework','finished my homework']},
+tid:{w:'tidied my desk and packed my bag',d:['tidy','pack'],b:'tidy my desk and pack my bag',p:'tidied my desk and packed my bag',pp:'tidied my desk',ch:['tidied my desk','packed my bag','tidied my desk and packed my bag']},
+bru:{w:'brushed my teeth',d:['brush','tooth'],b:'brush my teeth',p:'brushed my teeth',pp:'brushed my teeth',ch:['brushed my teeth']},
+rea:{w:'read a book',d:['reads','books'],b:'read a book',p:'read a book',pp:'read a book',ch:['read a book','read a story']},
+bed:{w:'put on lotion and went to bed',d:['go','lotions'],b:'put on lotion and go to bed',p:'put on lotion and went to bed',pp:'put on lotion',ch:['put on lotion and went to bed','used my eye drops and went to bed','put on lotion, used my eye drops and went to bed']}};
 const CN=['First,','Then,','Next,','After that,','Then,','Next,','After that,','Then,','Next,','After that,'];
 const $=q=>document.querySelector(q);
 const p2=n=>String(n).padStart(2,'0');
@@ -178,7 +183,7 @@ DB.days=DB.days||{};DB.cfg=DB.cfg||{};
 DB.shop=DB.shop||[{n:'多玩15分鐘',c:10},{n:'選今天的晚餐',c:8},{n:'週末選去哪裡玩',c:30}];
 DB.spent=DB.spent||{};DB.adj=DB.adj||{};DB.famUsed=DB.famUsed||[];DB.said=DB.said||{};
 DB.fam=DB.fam||{name:'週末出去玩',goal:5};
-DB.tx=DB.tx||{h:'t',r:'c'};DB.only=DB.only||'';
+DB.tx=DB.tx||{h:'c',r:'w'};DB.only=DB.only||'';
 const save=()=>{try{localStorage.setItem('rt4',JSON.stringify(DB))}catch(e){}};
 try{const q=new URLSearchParams(location.search).get('k');if(q==='h'||q==='r'){DB.only=q;save()}else if(q==='both'){DB.only='';save()}}catch(e){}
 const lg=()=>DB.lang||'s';
@@ -190,6 +195,8 @@ function cfg(id){let c=DB.cfg[id];
   if(!c){c=DB.cfg[id]={bed:1350,buf:25,steps:JSON.parse(JSON.stringify(BI))};c.steps.find(s=>s.id=='hw').m=kk(id).hw}
   if(c.buf==null)c.buf=25;
   c.steps=c.steps.filter(s=>!s.day||s.day>=td());return c}
+if(!DB.fx2){const sw=(id,f,t)=>{const c=DB.cfg[id],s=c&&c.steps&&c.steps.find(s=>s.id=='hw');if(s&&s.m==f)s.m=t};sw('h',130,60);sw('r',60,130);
+  if(DB.tx&&DB.tx.h=='t'&&DB.tx.r=='c')DB.tx={h:'c',r:'w'};for(const i in DB.tx)if(DB.tx[i]=='t')DB.tx[i]='w';DB.fx2=1;save()}
 function rec(k){const D=DB.days[td()]=DB.days[td()]||{};const r=D[k.id]=D[k.id]||{};['t','g','k','ov','s','st','e','f','du'].forEach(x=>{if(!r[x])r[x]={}});return r}
 const steps=k=>cfg(k.id).steps.filter(s=>!s.day||s.day==td());
 const fin=(r,s)=>!!(r.t[s.id]||r.k[s.id]);
@@ -243,21 +250,30 @@ const fs=s=>/\.$/.test(s)?s:s+'.';
 function tailOf(k,id){const r=rec(k),s=stepAny(k,id);return mins(k,s)>0&&r.du[id]!=null?' for '+durT(r.du[id]):' at '+t12(r.t[id])}
 function conn(r,id){if(id=='bed')return'Finally,';const j=Object.keys(r.t).filter(i=>i!='home'&&i!=id&&r.t[i]<r.t[id]).length;return CN[Math.min(j,CN.length-1)]}
 function paragraph(k,d){const R=d?(DB.days[d]||{})[k.id]:rec(k);if(!R||!R.e)return[];return Object.keys(R.e).sort((a,b)=>(R.t[a]||0)-(R.t[b]||0)).map(i=>R.e[i].q)}
+const ENT={};
+function shuf(a,seed){let s=0;for(const c of seed)s=(Math.imul(s,31)+c.charCodeAt(0))>>>0;a=a.slice();for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1103515245)+12345)>>>0;const j=s%(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+const txMode=k=>((DB.tx&&DB.tx[k.id])||'c')=='c'?'c':'w';
+function tilesFor(k,id,E){let T=ENT[k.id];if(!T||T.id!=id){const W=(E.w||E.p).split(' ');T=ENT[k.id]={id:id,tok:W,n:0,used:{},pool:shuf(W.concat(E.d||[]).map((t,i)=>({t:t,i:i})),id+td()+k.id)}}return T}
 function enHtml(k){const r=rec(k),id=r.pe,E=enOf(stepAny(k,id)),u=U[lg()];if(!E){delete r.pe;return''}
-  const typed=((DB.tx&&DB.tx[k.id])||'t')=='t'||!E.ch.length,v=ENV[k.id]||'';
-  const chips=E.ch.map(c=>`<button data-a="ch" data-v="${esc(c)}"${v==c?' class="on"':''}>${esc(c)}</button>`).join('');
-  return `<div class="en" data-k="${k.id}"><div class="eh">${u.atk}</div>
-<div class="es"><span>${esc(conn(r,id))} I</span>${typed?`<input id="ei-${k.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${esc(v)}">`:`<span class="bl" id="bl-${k.id}">${esc(v)||'&nbsp;'}</span>`}<span>${esc(fs(tailOf(k,id)))}</span></div>
-${E.ch.length?`<div class="ch" id="chs-${k.id}"${typed?' hidden':''}>${chips}</div>`:''}
-<div class="eb"><button class="sd" data-a="send"${v.length>=2?'':' disabled'}>${u.send}</button>${typed&&E.ch.length?`<button class="hn" data-a="hint">${u.hint}</button>`:''}<button class="sk" data-a="skip">${u.skip}</button></div></div>`}
-function curVal(k){const i=$('#ei-'+k.id);return i?i.value.trim():(ENV[k.id]||'')}
+  const head=`<div class="en" data-k="${k.id}"><div class="eh">${u.atk}</div>`,tail=esc(fs(tailOf(k,id))),pre=`<span>${esc(conn(r,id))} I</span>`;
+  if(txMode(k)=='w'){const T=tilesFor(k,id,E);
+    const slots=T.tok.map((w,i)=>`<span class="sl${i<T.n?' f':i==T.n?' nx2':''}">${i<T.n?esc(w):'&nbsp;'}</span>`).join('');
+    const tiles=T.pool.map(o=>`<button data-a="tl" data-i="${o.i}"${T.used[o.i]?' class="used"':''}>${esc(o.t)}</button>`).join('');
+    return head+`<div class="es">${pre}${slots}<span>${tail}</span></div><div class="ch tl">${tiles}</div><div class="eb"><button class="sk" data-a="skip">${u.skip}</button></div></div>`}
+  const v=ENV[k.id]||'',chips=E.ch.map(c=>`<button data-a="ch" data-v="${esc(c)}"${v==c?' class="on"':''}>${esc(c)}</button>`).join('');
+  return head+`<div class="es">${pre}<span class="bl" id="bl-${k.id}">${esc(v)||'&nbsp;'}</span><span>${tail}</span></div><div class="ch">${chips}</div><div class="eb"><button class="sd" data-a="send"${v.length>=2?'':' disabled'}>${u.send}</button><button class="sk" data-a="skip">${u.skip}</button></div></div>`}
+function tile(k,b){const r=rec(k),T=ENT[k.id];if(!T||T.id!=r.pe)return;const i=+b.dataset.i,o=T.pool.find(x=>x.i==i);if(!o||T.used[i])return;
+  if(o.t==T.tok[T.n]){T.used[i]=1;T.n++;const el=$(`.en[data-k="${k.id}"]`);if(el)el.outerHTML=enHtml(k);
+    if(T.n==T.tok.length){ENV[k.id]=T.tok.join(' ');setTimeout(()=>{if(rec(k).pe==T.id)sendEn(k)},700)}}
+  else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),450)}}
+function curVal(k){return(ENV[k.id]||'').trim()}
 function updSend(k){const b=$(`.en[data-k="${k.id}"] .sd`);if(b)b.disabled=curVal(k).length<2}
-function setPhrase(k,v,btn){const i=$('#ei-'+k.id);if(i){i.value=v;HINT[k.id]=1}else{ENV[k.id]=v;const b=$('#bl-'+k.id);if(b)b.textContent=v}
+function setPhrase(k,v,btn){ENV[k.id]=v;const b=$('#bl-'+k.id);if(b)b.textContent=v;
   document.querySelectorAll(`.en[data-k="${k.id}"] .ch button`).forEach(x=>x.classList.toggle('on',x===btn));updSend(k)}
-function sendEn(k){const r=rec(k),id=r.pe;if(!id)return;const typed=!!$('#ei-'+k.id);
+function sendEn(k){const r=rec(k),id=r.pe;if(!id)return;const mode=ENT[k.id]&&ENT[k.id].id==id?'w':'c';
   const v=curVal(k).replace(/^i\s+/i,'').replace(/[.!\s]+$/,'');if(v.length<2)return;
   const q=fs(`${conn(r,id)} I ${v}${tailOf(k,id)}`);
-  r.e[id]={q:q,v:v,m:typed?'t':'c',h:HINT[k.id]?1:0};r.s['e_'+id]=1;delete r.pe;ENV[k.id]='';HINT[k.id]=0;
+  r.e[id]={q:q,v:v,m:mode};r.s['e_'+id]=1;delete r.pe;ENV[k.id]='';delete ENT[k.id];
   fx[k.id]={sent:1};save();render();say(q,'en-US')}
 function shareText(t,ti){if(navigator.share){navigator.share({title:ti,text:t}).catch(function(){})}else copyText(t)}
 function copyText(t){try{navigator.clipboard.writeText(t).then(()=>toast('已複製，可以貼給爸媽'))}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('已複製，可以貼給爸媽')}catch(x){}a.remove()}}
@@ -389,15 +405,13 @@ function act(a){const t=a.dataset.a,host=a.closest('[data-k]'),k=host&&kk(host.d
   if(t=='read')say(paragraph(k).join(' '),'en-US');
   else if(t=='share')shareText(k.en+' '+td()+'\n'+paragraph(k).join('\n'),k.en+' English diary');
   else if(t=='ch')setPhrase(k,a.dataset.v,a);
-  else if(t=='hint'){const c=$('#chs-'+k.id);if(c){c.hidden=!c.hidden;HINT[k.id]=1}}
   else if(t=='send')sendEn(k);
-  else if(t=='skip'){const r=rec(k);delete r.pe;ENV[k.id]='';save();render()}}
+  else if(t=='tl')tile(k,a);
+  else if(t=='skip'){const r=rec(k);delete r.pe;ENV[k.id]='';delete ENT[k.id];save();render()}}
 let wasPhone=phone();window.addEventListener('resize',()=>{if(phone()!=wasPhone){wasPhone=phone();if(location.hash!='#parent'){shell();render()}}});
 document.addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if(tb){DB.pv=tb.dataset.tab;save();render();return}
   const d=e.target.closest('.dt');if(d){if(!d.disabled)pick(d.dataset.k,d.dataset.s);return}
   const a=e.target.closest('[data-a]');if(a)act(a)});
-document.addEventListener('input',e=>{const i=e.target.id||'';if(i.indexOf('ei-')==0)updSend(kk(i.slice(3)))});
-document.addEventListener('keydown',e=>{const i=(e.target&&e.target.id)||'';if(e.key=='Enter'&&i.indexOf('ei-')==0){const k=kk(i.slice(3));if(curVal(k).length>=2)sendEn(k)}});
 document.oncontextmenu=e=>e.preventDefault();
 // ===== 家长页 =====
 let unlocked=false,mode='base',dr=null;
@@ -443,10 +457,10 @@ function famSet(f,v){DB.fam[f]=f=='goal'?Math.min(10,Math.max(1,+v||5)):v;save()
 function famRedeem(){const p=famProg();if(p.length<DB.fam.goal)return;if(!confirm('兌換家庭獎勵並重新開始累積？'))return;DB.famUsed=DB.famUsed.concat(p.slice(0,DB.fam.goal));save();parent()}
 function delDay(){const d=$('#dd').value;if(!d)return;if(confirm('刪除 '+d+' 的記錄？')){delete DB.days[d];save();parent()}}
 function resetAll(){if(!confirm('清除所有記錄？星星、造型天數、家庭進度、兌換紀錄、英文句子都會歸零（設定和密碼會保留）'))return;if(!confirm('再確認一次：真的全部清除？'))return;DB.days={};DB.spent={};DB.adj={};DB.famUsed=[];DB.said={};save();parent()}
-function device(){const tx=k=>(DB.tx&&DB.tx[k.id])||'t';
+function device(){const tx=k=>((DB.tx&&DB.tx[k.id])||'c')=='c'?'c':'w';
   return `<div class="rw nop"><b>📱 這台 iPad</b><p>顯示：<button class="${!DB.only?'on':''}" onclick="setOnly('')">兩個孩子</button>${K.map(k=>`<button class="${DB.only==k.id?'on':''}" onclick="setOnly('${k.id}')">只有${k.n}</button>`).join('')}</p>
 <p><small>一人一台 iPad：每台各自存自己的記錄、星星、設定和密碼，不會互相同步。也可以用網址直接指定：網址後面加 ?k=h（澔澔）或 ?k=r（彥霆）。兄弟合作目標只有「兩個孩子」在同一台時才會計算。</small></p>
-<p>英文句子怎麼填：${KS().map(k=>`${k.n} <button class="${tx(k)=='c'?'on':''}" onclick="setTx('${k.id}','c')">選字</button><button class="${tx(k)=='t'?'on':''}" onclick="setTx('${k.id}','t')">打字</button>`).join('　')}</p></div>`}
+<p>英文句子程度：${KS().map(k=>`${k.n} <button class="${tx(k)=='c'?'on':''}" onclick="setTx('${k.id}','c')">1 選整句</button><button class="${tx(k)=='w'?'on':''}" onclick="setTx('${k.id}','w')">2 單字積木</button>`).join('　')}</p></div>`}
 function rewards(){
   const f=DB.fam,p=famProg().length,H=hms();
   let h=`<div class="rw nop"><b>🔊 聲音與按鈕</b><p>報時聲音：<button class="${DB.snd!==false?'on':''}" onclick="setSnd(true)">開</button><button class="${DB.snd===false?'on':''}" onclick="setSnd(false)">關</button><button onclick="testSnd()">測試聲音</button></p><p>按鈕方式：${[[0,'輕按一下'],[500,'按住0.5秒'],[1000,'按住1秒']].map(a=>`<button class="${H==a[0]?'on':''}" onclick="setHold(${a[0]})">${a[1]}</button>`).join('')}</p></div>`;
@@ -478,7 +492,7 @@ function sentSheet(k){const ds=Object.keys(DB.days).filter(d=>{const R=DB.days[d
   if(!ds.length)return `<div class="ens"><h2>${k.en}（${k.n}）英文句子</h2><p>還沒有句子</p></div>`;
   let h=`<div class="ens"><h2>${k.en}（${k.n}）英文句子</h2>`;
   ds.forEach(d=>{const R=DB.days[d][k.id],ids=Object.keys(R.e).sort((a,b)=>(R.t[a]||0)-(R.t[b]||0));
-    h+=`<table><tr><th colspan="3">${d}</th></tr><tr><th style="width:27%">事前計畫（自動）</th><th style="width:38%">孩子寫的</th><th>老師批改</th></tr>`+ids.map(i=>`<tr><td>${esc((R.f&&R.f[i])||'')}</td><td>${esc(R.e[i].q)}</td><td style="height:2.4em"></td></tr>`).join('')+'</table>'});
+    h+=`<table><tr><th colspan="2">${d}</th></tr><tr><th style="width:40%">事前計畫（自動）</th><th>孩子完成的句子</th></tr>`+ids.map(i=>`<tr><td>${esc((R.f&&R.f[i])||'')}</td><td>${esc(R.e[i].q)}</td></tr>`).join('')+'</table>'});
   return h+'</div>'}
 function weekText(){return KS().map(k=>Object.keys(DB.days).filter(d=>paragraph(k,d).length).sort().slice(-7).map(d=>k.en+' '+d+'\n'+paragraph(k,d).join('\n')).join('\n\n')).filter(Boolean).join('\n\n')}
 function shareWeek(){const t=weekText();if(!t){alert('還沒有句子');return}shareText(t,'English sentences')}
@@ -497,7 +511,7 @@ ${rewards()}
 <p>圖示 <input id="ni" value="⭐" style="width:60px"> ${em}</p>
 <p>計時分鐘（0＝不計時）<input id="nmin" type="number" value="0" min="0" max="240"> 　誰 <select id="nk"><option value="all">${DB.only?'這台':'兩個都有'}</option>${KS().map(k=>`<option value="${k.id}">${k.n}</option>`).join('')}</select> 　<select id="nsc"><option value="always">每天</option><option value="today">只有今天</option></select></p>
 <p>英文句子（選填）：做完後寫「I ＿＿」，過去式 <input id="nep" placeholder="played soccer"> 　未來式原形 <input id="neb" placeholder="play soccer"> <button onclick="addStep()">新增</button></p></div></div>
-<p class="nop"><button onclick="shareWeek()">📤 分享本週英文句子（傳到手機）</button><button onclick="printEn()">🖨 列印英文句子（含老師批改欄）</button></p>
+<p class="nop"><button onclick="shareWeek()">📤 分享本週英文句子（傳到手機）</button><button onclick="printEn()">🖨 列印英文句子</button></p>
 ${KS().map(sentSheet).join('')}
 ${KS().map(histTable).join('')}
 <p class="nop" style="margin-top:16px"><small>✓ 準時　✗ 晚於當時的目標時間；括號是實際花的分鐘。</small></p><p class="nop"><button onclick="if(confirm('清除今天的記錄？')){delete DB.days[td()];save();parent()}">清除今天記錄（測試用）</button></p>
